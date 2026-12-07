@@ -80,5 +80,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('credits_display.tpl', $lang['Hacks_List'], '', '');
-
-?>

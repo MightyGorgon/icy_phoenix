@@ -368,5 +368,3 @@ else
 		redirect(append_sid(CMS_PAGE_FORUM, true));
 	}
 }
-
-?>

@@ -38,5 +38,3 @@ check_page_auth($cms_page['page_id'], $cms_auth_level);
 
 $shoutbox_template_parse = true;
 include(IP_ROOT_PATH . 'includes/ajax_shoutbox_inc.' . PHP_EXT);
-
-?>

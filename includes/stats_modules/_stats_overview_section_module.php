@@ -100,5 +100,3 @@ $template->assign_vars(array(
 	'EMPTY_CELLS' => $empty_cells
 	)
 );
-
-?>

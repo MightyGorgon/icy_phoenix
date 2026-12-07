@@ -1130,5 +1130,3 @@ class class_form
 	}
 
 }
-
-?>

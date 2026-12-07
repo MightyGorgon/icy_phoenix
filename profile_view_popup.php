@@ -57,5 +57,3 @@ $db->sql_query($sql);
 
 $gen_simple_header = true;
 full_page_generation('profile_view_popup_body.tpl', $lang['Profile'] . ' - ' . $lang['Views'], '', '');
-
-?>

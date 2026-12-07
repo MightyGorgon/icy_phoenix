@@ -186,5 +186,3 @@ $template->assign_var_from_handle('BBCB_SMILEYS_MG', 'bbcb_smileys_mg');
 // BBCBMG SMILEYS - END
 
 full_page_generation('profile_signature.tpl', $lang['Signature'], '', '');
-
-?>

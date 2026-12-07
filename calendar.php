@@ -119,5 +119,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('calendar_body.tpl', $lang['Calendar'], '', '');
-
-?>

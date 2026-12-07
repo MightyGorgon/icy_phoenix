@@ -20,7 +20,7 @@ if (!defined('IN_ICYPHOENIX'))
 	die('Hacking attempt');
 }
 
-define('ICYPHOENIX_VERSION', '2.2.9.114');
+define('ICYPHOENIX_VERSION', '2.2.10.115');
 
 // FOUNDER ID, this is the ID of the main admin of the site, only this user can access special features of the site and this ID is also used to send Welcome and Birthday PM
 define('FOUNDER_ID', '2');
@@ -615,5 +615,3 @@ define('SUDOKU_USERS', $table_prefix . 'sudoku_users');
 define('REGISTRATION_TABLE', $table_prefix . 'registration');
 define('REGISTRATION_DESC_TABLE', $table_prefix . 'registration_desc');
 // Event Registration - END
-
-?>

@@ -146,5 +146,3 @@ $template->pparse('ct_body');
 
 // Unset unused Objects
 unset($ct_admin);
-
-?>

@@ -597,5 +597,3 @@ function display_avatar_generator($mode, &$avatar_filename, &$avatar_image, &$av
 
 	return;
 }
-
-?>

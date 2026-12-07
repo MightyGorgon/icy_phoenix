@@ -40,5 +40,3 @@ if(!function_exists('cms_block_sh_visit_counter'))
 }
 
 cms_block_sh_visit_counter();
-
-?>

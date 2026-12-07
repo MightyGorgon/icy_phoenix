@@ -509,5 +509,3 @@ if(sizeof($install))
 	$db->clear_cache('styles_');
 }
 xs_message($lang['Information'], $lang['xs_import_installed'] . '<br /><br />' . $lang['xs_import_back']);
-
-?>

@@ -418,5 +418,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('uacp_body.tpl', $lang['User_acp_title'], '', '');
-
-?>

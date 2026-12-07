@@ -150,5 +150,3 @@ if ( defined('IN_ADMIN') )
 	);
 	*/
 }
-
-?>

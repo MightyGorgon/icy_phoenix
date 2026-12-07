@@ -129,5 +129,3 @@ include(IP_ROOT_PATH . ADM . '/bb_usage_stats_admin.' . PHP_EXT);
 $template->pparse('body');
 
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

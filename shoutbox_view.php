@@ -113,5 +113,3 @@ $template->assign_vars(array(
 );
 
 $template->pparse('body');
-
-?>

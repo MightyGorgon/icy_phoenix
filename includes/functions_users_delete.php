@@ -233,5 +233,3 @@ function user_clear_notifications($user_id)
 
 	return true;
 }
-
-?>

@@ -101,5 +101,3 @@ if(!function_exists('cms_block_forum'))
 }
 
 cms_block_forum();
-
-?>

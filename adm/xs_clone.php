@@ -344,5 +344,3 @@ if($prev_id > 0)
 $template->set_filenames(array('body' => XS_TPL_PATH . 'clone.tpl'));
 $template->pparse('body');
 xs_exit();
-
-?>

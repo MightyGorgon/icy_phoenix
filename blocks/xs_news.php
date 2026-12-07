@@ -31,5 +31,3 @@ if(!function_exists('cms_block_xs_news'))
 }
 
 cms_block_xs_news();
-
-?>

@@ -145,5 +145,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('profile_send_pass.tpl', $lang['Send_password'], '', '');
-
-?>

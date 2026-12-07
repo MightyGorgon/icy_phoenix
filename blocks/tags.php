@@ -80,5 +80,3 @@ if(!function_exists('cms_block_tags'))
 }
 
 cms_block_tags();
-
-?>

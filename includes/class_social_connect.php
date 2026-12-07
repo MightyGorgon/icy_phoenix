@@ -89,5 +89,3 @@ abstract class SocialConnect
 		return $return_url;
 	}
 }
-
-?>

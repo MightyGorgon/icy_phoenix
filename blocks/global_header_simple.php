@@ -159,5 +159,3 @@ if(!function_exists('cms_block_global_header_simple'))
 }
 
 cms_block_global_header_simple();
-
-?>

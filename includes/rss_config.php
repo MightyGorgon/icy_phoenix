@@ -34,5 +34,3 @@ $show_time = true;									// Show total script time in RSS comments.
 $unauthed = '0';										// Comma separated list of unauthed forums. For ex.: '0,1,11';
 $cache_root = 'cache/';							// Cache dir
 $cache_filename = 'rss_feed.xml';		// Cache filename
-
-?>

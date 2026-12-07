@@ -1013,5 +1013,3 @@ class acm
 		return $query;
 	}
 }
-
-?>

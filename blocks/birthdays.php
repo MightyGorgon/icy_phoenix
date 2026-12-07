@@ -41,5 +41,3 @@ if(!function_exists('cms_block_birthdays'))
 }
 
 cms_block_birthdays();
-
-?>

@@ -35,5 +35,3 @@ if(!function_exists('cms_block_paypal'))
 }
 
 cms_block_paypal();
-
-?>

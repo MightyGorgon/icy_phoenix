@@ -270,5 +270,3 @@ function delete_error_log_file($file_array = '')
 
 	return true;
 }
-
-?>

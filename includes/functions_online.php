@@ -319,5 +319,3 @@ function get_online_page($page_id)
 	}
 	return $location;
 }
-
-?>

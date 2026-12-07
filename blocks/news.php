@@ -119,15 +119,14 @@ if(!function_exists('cms_block_news'))
 						break;
 					}
 					$template->assign_block_vars('newsrow.newscol', array(
-						//'THUMBNAIL' => $N_this->root_path . 'images/news/' . $news_cats[$j]['news_image'],
-						'THUMBNAIL' => $news_cats[$j]['news_image'] ? $N_this->root_path . $config['news_path'] . '/' . $news_cats[$j]['news_image'] : '',
+						'THUMBNAIL' => $news_cats[$j]['news_image'] ? IP_ROOT_PATH . $config['news_path'] . '/' . $news_cats[$j]['news_image'] : '',
 						'ID' => $news_cats[$j]['news_id'],
 						'DESC' => $news_cats[$j]['news_category'],
 						)
 					);
 					$template->assign_block_vars('newsrow.news_detail', array(
 						'NEWSCAT' => $news_cats[$j]['news_category'],
-						'CATEGORY' => $newsrow[$j]['news_category']
+						'CATEGORY' => $news_cats[$j]['news_category']
 						)
 					);
 				}
@@ -170,5 +169,3 @@ if(!function_exists('cms_block_news'))
 }
 
 cms_block_news();
-
-?>

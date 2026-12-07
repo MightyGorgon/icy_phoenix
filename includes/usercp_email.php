@@ -196,5 +196,3 @@ else
 {
 	message_die(GENERAL_MESSAGE, $lang['User_not_exist']);
 }
-
-?>

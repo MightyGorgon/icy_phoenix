@@ -183,7 +183,6 @@ if(!empty($topic_id))
 	$topic_row = $db->sql_fetchrow($result);
 	$forum_topics = ($topic_row['forum_topics'] == '0') ? '1' : $topic_row['forum_topics'];
 	$forum_id = $topic_row['forum_id'];
-	$forum_name = get_object_lang(POST_FORUM_URL . $topic_row['forum_id'], 'name');
 }
 elseif(!empty($forum_id))
 {
@@ -210,6 +209,12 @@ $user->session_begin();
 $auth->acl($user->data);
 $user->setup();
 // End session management
+
+// The forum tree auth is available only after $user->setup()
+if(!empty($topic_id))
+{
+	$forum_name = get_object_lang(POST_FORUM_URL . $forum_id, 'name');
+}
 
 if(empty($sid) || ($sid != $user->data['session_id']))
 {
@@ -1194,5 +1199,3 @@ switch($mode)
 }
 
 page_footer(true, '', true);
-
-?>

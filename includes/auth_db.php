@@ -267,5 +267,3 @@ function increase_login_attempts($user_id)
 
 	return true;
 }
-
-?>

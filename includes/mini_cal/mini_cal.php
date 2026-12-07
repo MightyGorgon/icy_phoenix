@@ -155,5 +155,3 @@ $template->assign_vars(array(
 );
 
 $template->assign_var_from_handle('MINI_CAL_OUTPUT', 'mini_cal_body');
-
-?>

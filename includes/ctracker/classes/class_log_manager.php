@@ -377,5 +377,3 @@ class log_manager
 		return $this->ct_counter_value;
 	}
 }
-
-?>

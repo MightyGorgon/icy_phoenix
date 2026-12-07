@@ -30,5 +30,3 @@ $smileys_list = array(
 'icon_mricy.gif',
 'icy_lol_flag.gif',
 );
-
-?>

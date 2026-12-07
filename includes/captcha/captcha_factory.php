@@ -95,5 +95,3 @@ class phpbb_captcha_factory
 	}
 
 }
-
-?>

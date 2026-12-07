@@ -54,5 +54,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('gsearch_body.tpl', $lang['Search'], '', '');
-
-?>

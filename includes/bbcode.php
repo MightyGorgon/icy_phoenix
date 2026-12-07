@@ -168,7 +168,7 @@ define('BBCODE_SMILIES_PATH', $smileys_path);
 define('AUTOURL', time());
 
 // Need to initialize the random numbers only ONCE
-mt_srand((double) microtime() * 1000000);
+mt_srand((float) microtime() * 1000000);
 
 class bbcode
 {
@@ -639,7 +639,7 @@ class bbcode
 			$extras = $this->allow_styling ? array('width', 'height', 'border', 'style', 'class', 'title', 'align') : array('width', 'height', 'border', 'title', 'align');
 			if ($config['thumbnail_highslide'])
 			{
-				$slideshow = !empty($item['params']['slide']) ? ', { slideshowGroup: \'' . $this->process_text($item['params']['slide']) . '\' } ' : '';
+				$slideshow = !empty($item['params']['slide']) ? ', { slideshowGroup: ' . htmlspecialchars(json_encode($item['params']['slide'], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP), ENT_QUOTES) . ' } ' : '';
 			}
 			$liw_bypass = false;
 
@@ -971,8 +971,8 @@ class bbcode
 
 			$img_alt = $this->process_text($params['alt']);
 			$img_title = (!empty($params['title']) ? ' title="' . $this->process_text($params['title']) . '"' : '');
-			$html .= '<div><img src="' . $params['before'] . '" width="' . $params['width'] . '" height="' . $params['height'] . '" alt="Before: ' . $img_alt . '"' . $img_title . ' /></div>';
-			$html .= '<div><img src="' . $params['after'] . '" width="' . $params['width'] . '" height="' . $params['height'] . '" alt="After: ' . $img_alt . '"' . $img_title . ' /></div>';
+			$html .= '<div><img src="' . htmlspecialchars($params['before']) . '" width="' . $params['width'] . '" height="' . $params['height'] . '" alt="Before: ' . $img_alt . '"' . $img_title . ' /></div>';
+			$html .= '<div><img src="' . htmlspecialchars($params['after']) . '" width="' . $params['width'] . '" height="' . $params['height'] . '" alt="After: ' . $img_alt . '"' . $img_title . ' /></div>';
 			$html .= '</div>';
 			$html .= '<script type="text/javascript">$(function(){ $(\'#' . $container . '\').beforeAfter({imagePath: \'' . $server_url . 'templates/common/jquery/\', showFullLinks: true, cursor: \'e-resize\', dividerColor: \'#dd2222\', beforeLinkText: \'' . $lang['IMG_BA_SHOW_ONLY_BEFORE'] . '\', afterLinkText: \'' . $lang['IMG_BA_SHOW_ONLY_AFTER'] . '\'}); });</script>';
 			return array(
@@ -1451,7 +1451,7 @@ class bbcode
 				$is_local_url = true;
 			}
 			// generate html
-			$url_target = ((isset($item['params']['target']) && (($item['params']['target'] != 0) || ($item['params']['target'] != 'false'))) ? true : false);
+			$url_target = ((isset($item['params']['target']) && (($item['params']['target'] != 0) && ($item['params']['target'] != 'false'))) ? true : false);
 			$url_class = empty($this->plain_html) ? ' class="post-url"' : '';
 			$html = '<a' . ($this->allow_styling && isset($item['params']['class']) ? '' : $url_class) . ' href="' . htmlspecialchars($url) . '"' . (($is_local_url && empty($url_target)) ? '' : (' target="_blank"' . ((!empty($item['params']['nofollow']) || $this->is_sig) ? ' rel="nofollow"' : ''))) . $this->add_extras($item['params'], $extras) . '>';
 
@@ -2324,7 +2324,7 @@ class bbcode
 			$scrolldelay = ((($scrolldelay > 10) && ($scrolldelay < 601)) ? $scrolldelay : $default_scroll);
 
 			$default_behavior = 'scroll';
-			$behavior = (isset($item['params']['behavior']) ? intval($item['params']['behavior']) : $default_behavior);
+			$behavior = (isset($item['params']['behavior']) ? $item['params']['behavior'] : $default_behavior);
 			$behavior = ((($behavior === 'alternate') || ($behavior === 'slide')) ? $behavior : $default_behavior);
 
 			$html = '<marquee behavior="' . $behavior . '" direction="' . $direction . '" scrolldelay="' . $scrolldelay . '" loop="true" onmouseover="this.stop()" onmouseout="this.start()">';
@@ -2377,7 +2377,7 @@ class bbcode
 				// Allows both HEIGHT and H
 				if (isset($item['params']['height']) || isset($item['params']['h']))
 				{
-					$item['params']['height'] = isset($item['params']['height']) ? $item['params']['width'] : $item['params']['h'];
+					$item['params']['height'] = isset($item['params']['height']) ? $item['params']['height'] : $item['params']['h'];
 				}
 				$height = (isset($item['params']['height']) ? intval($item['params']['height']) : $default_height);
 				$height = ((($height > 10) && ($height < 641)) ? $height : $default_height);
@@ -3002,8 +3002,9 @@ class bbcode
 
 		if(substr($color, 0, 4) === 'rgb(')
 		{
-			$valid = preg_replace_callback('#^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$#', 'bbcode::valid_rgb_match', $color);
-			return !empty($valid) ? $color : false;
+			$matches = array();
+			$valid = preg_match('#^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$#D', $color, $matches);
+			return ($valid && $this->valid_rgb_match($matches)) ? $color : false;
 		}
 		return false;
 	}
@@ -3055,7 +3056,9 @@ class bbcode
 	// Validate url
 	function valid_url($url, $error = '')
 	{
-		$str = strtolower($url);
+		$url = trim($url);
+		// Browsers ignore control characters in URL schemes.
+		$str = strtolower(preg_replace('/[\x00-\x20\x7f]+/', '', $url));
 		if(substr($str, 0, 11) === 'javascript:')
 		{
 			// attempt to use javascript
@@ -3071,6 +3074,11 @@ class bbcode
 		if(substr($str, 0, 6) === 'about:')
 		{
 			// attempt to use about: url
+			return $error;
+		}
+
+		if(substr($str, 0, 5) === 'data:')
+		{
 			return $error;
 		}
 
@@ -3548,11 +3556,11 @@ class bbcode
 	// Prepare smilies list
 	function prepare_smilies()
 	{
+		$this->replaced_smilies = array();
 		if(!$this->allow_smilies)
 		{
 			return;
 		}
-		$this->replaced_smilies = array();
 		for($i = 0; $i < sizeof($this->allowed_smilies); $i++)
 		{
 			if(strpos($this->text, $this->allowed_smilies[$i]['code']) !== false)
@@ -3588,7 +3596,7 @@ class bbcode
 	{
 		$valid_chars_prev = array('', ' ', "\n", "\r", "\t", '>');
 		$valid_chars_next = array('', ' ', "\n", "\r", "\t", '<');
-		if(!$this->allow_smilies && !sizeof($this->replaced_smilies))
+		if(!$this->allow_smilies || !sizeof($this->replaced_smilies))
 		{
 			return;
 		}
@@ -3898,11 +3906,9 @@ class bbcode
 		}
 		else
 		{
-			// No replacement is present, no need for a second-pass pattern replacement
-			// A simple str_replace will suffice
+			// Literal custom BBCodes still need a second-pass regular expression.
 			$fp_match = '!' . $fp_match . '!' . $modifiers;
-			$sp_match = $fp_replace;
-			$sp_replace = '';
+			$sp_match = '!' . $sp_match . '!s';
 		}
 
 		// Lowercase tags
@@ -4032,7 +4038,6 @@ class bbcode
 		$length = strlen($text);
 		$result = '';
 		$color_counter = 0;
-		$TAG_OPEN = false;
 		for ($i = 0; $i < $length; $i++)
 		{
 			$char = substr($text, $i, 1);
@@ -4073,31 +4078,15 @@ class bbcode
 				}
 			}
 			// UTF-8 character encoding - END
-			if (!$TAG_OPEN)
+			if (preg_match("#\S#i", $char))
 			{
-				if ($char == '<')
-				{
-					$TAG_OPEN = true;
-					$result .= $char;
-				}
-				elseif (preg_match("#\S#i", $char))
-				{
-					$color_counter++;
-					$result .= '<span style="color: ' . $colors[$color_counter] . ';">' . $char . '</span>';
-					$color_counter = ($color_counter == 7) ? 0 : $color_counter;
-				}
-				else
-				{
-					$result .= $char;
-				}
+				$color_counter++;
+				$result .= '<span style="color: ' . $colors[$color_counter] . ';">' . $this->process_text($char) . '</span>';
+				$color_counter = ($color_counter == 7) ? 0 : $color_counter;
 			}
 			else
 			{
-				if ($char == '>')
-				{
-					$TAG_OPEN = false;
-				}
-				$result .= $char;
+				$result .= $this->process_text($char);
 			}
 		}
 		return $result;
@@ -4160,7 +4149,7 @@ class bbcode
 		// Returns text highlighted in random gradient colours
 		if ($mode == 'random')
 		{
-			$colors = $this->load_random_colors();
+			$colors = $this->load_random_colors($iterations);
 		}
 		else
 		{
@@ -4170,7 +4159,6 @@ class bbcode
 		$length = strlen($text);
 		$result = '';
 		$color_counter = 0;
-		$TAG_OPEN = false;
 		for ($i = 0; $i < $length; $i++)
 		{
 			$char = substr($text, $i, 1);
@@ -4211,31 +4199,15 @@ class bbcode
 				}
 			}
 			// UTF-8 character encoding - END
-			if (!$TAG_OPEN)
+			if (preg_match("#\S#i", $char))
 			{
-				if ($char == '<')
-				{
-					$TAG_OPEN = true;
-					$result .= $char;
-				}
-				elseif (preg_match("#\S#i", $char))
-				{
-					$color_counter++;
-					$result .= '<span style="color: ' . $colors[$color_counter] . ';">' . $char . '</span>';
-					$color_counter = ($color_counter == $iterations) ? 0 : $color_counter;
-				}
-				else
-				{
-					$result .= $char;
-				}
+				$color_counter++;
+				$result .= '<span style="color: ' . $colors[$color_counter] . ';">' . $this->process_text($char) . '</span>';
+				$color_counter = ($color_counter == $iterations) ? 0 : $color_counter;
 			}
 			else
 			{
-				if ($char == '>')
-				{
-					$TAG_OPEN = false;
-				}
-				$result .= $char;
+				$result .= $this->process_text($char);
 			}
 		}
 		return $result;
@@ -4719,5 +4691,3 @@ if (defined('SMILIES_TABLE'))
 	$bbcode->allowed_smilies = array();
 	$bbcode->allowed_smilies = $cache->obtain_smileys(false);
 }
-
-?>

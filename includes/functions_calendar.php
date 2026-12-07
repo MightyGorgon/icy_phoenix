@@ -216,7 +216,7 @@ function get_event_topics(&$events, &$number, $start_date, $end_date, $limit = f
 	}
 
 	// get the forums authorized (compliency with categories hierarchy v2 mod)
-	$cat_hierarchy = function_exists(get_auth_keys);
+	$cat_hierarchy = function_exists('get_auth_keys');
 	$s_forums_ids = '';
 	if (!$cat_hierarchy)
 	{
@@ -848,7 +848,7 @@ function display_calendar($main_template, $nb_days = 0, $start = 0, $fid = '')
 		$event_time = $events[$i]['event_calendar_time'];
 
 		// adjust the event period to the start of day
-		$event_time_end = $event_time + $events[$i]['event_calendar_duration'];
+		$event_time_end = (int) $event_time + (int) $events[$i]['event_calendar_duration'];
 		$event_end = gmmktime(0, 0, 0, intval(gmdate('m', $event_time_end)), intval(gmdate('d', $event_time_end)), intval(gmdate('Y', $event_time_end)));
 		$event_start = gmmktime(0, 0, 0, intval(gmdate('m', $event_time)), intval(gmdate('d', $event_time)), intval(gmdate('Y', $event_time)));
 
@@ -864,9 +864,13 @@ function display_calendar($main_template, $nb_days = 0, $start = 0, $fid = '')
 		// search a free day map offset in the start day
 		$event_id = $events[$i]['event_id'];
 		$offset_date = $event_start;
-		$map_offset = sizeof($map[$event_start]);
+		if (!isset($map[$event_start]))
+		{
+			$map[$event_start] = array();
+		}
+		$map_offset = (isset($map[$event_start]) ? sizeof($map[$event_start]) : 0);
 		$found = false;
-		for ($k=0; ($k < sizeof($map[$event_start])) && !$found; $k++)
+		for ($k=0; ($k < (isset($map[$event_start]) ? sizeof($map[$event_start]) : 0)) && !$found; $k++)
 		{
 			if ($map[$event_start][$k] == -1)
 			{
@@ -879,7 +883,7 @@ function display_calendar($main_template, $nb_days = 0, $start = 0, $fid = '')
 		$offset_date = $event_start;
 		while ($offset_date <= $event_end)
 		{
-			for ($l = sizeof($map[$offset_date]); $l <= $map_offset; $l++)
+			for ($l = (isset($map[$offset_date]) ? sizeof($map[$offset_date]) : 0); $l <= $map_offset; $l++)
 			{
 				$map[$offset_date][$l] = -1;
 			}
@@ -1007,8 +1011,8 @@ function display_calendar($main_template, $nb_days = 0, $start = 0, $fid = '')
 
 				// send events
 				$more = false;
-				$over = (sizeof($map[$offset_date]) > $nb_row_per_cell);
-				for ($k = 0; $k < sizeof($map[$offset_date]); $k++)
+				$over = ((isset($map[$offset_date]) ? sizeof($map[$offset_date]) : 0) > $nb_row_per_cell);
+				for ($k = 0; $k < (isset($map[$offset_date]) ? sizeof($map[$offset_date]) : 0); $k++)
 				{
 					// we are just over the limit
 					if ($over && ($k == $nb_row_per_cell))
@@ -1053,7 +1057,7 @@ function display_calendar($main_template, $nb_days = 0, $start = 0, $fid = '')
 						}
 					}
 
-					if (($k == sizeof($map[$offset_date])-1) && $more)
+					if (($k == (isset($map[$offset_date]) ? sizeof($map[$offset_date]) : 0)-1) && $more)
 					{
 						$template->assign_block_vars('_calendar_box._row._cell.switch_filled._event._more_footer', array());
 					}
@@ -1070,5 +1074,3 @@ function display_calendar($main_template, $nb_days = 0, $start = 0, $fid = '')
 	// fill the main template
 	$template->assign_var_from_handle($main_template, '_calendar_body' . $handler);
 }
-
-?>

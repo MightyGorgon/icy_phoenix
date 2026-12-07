@@ -17,7 +17,7 @@
 
 class pafiledb_mcp extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $db, $config, $lang, $images, $user, $debug;
 		global $pafiledb_config, $template, $pafiledb_functions;
@@ -55,14 +55,14 @@ class pafiledb_mcp extends pafiledb_public
 		// Pafiledb auth for mcp
 		//===================================================
 
-		if((!$this->auth[$cat_id]['auth_mod']) || !$user->data['session_logged_in'])
+		if (empty($this->auth[$cat_id]['auth_mod']) || !$user->data['session_logged_in'])
 		{
 			if (!$user->data['session_logged_in'])
 			{
 				redirect(append_sid(CMS_PAGE_LOGIN . '?redirect=dload.' . PHP_EXT . '&action=file&file_id=' . $file_id, true));
 			}
 
-			$message = sprintf($lang['Sorry_auth_mcp'], $this->auth[$cat_id]['auth_mod']);
+			$message = sprintf($lang['Sorry_auth_mcp'], (isset($this->auth[$cat_id]['auth_mod']) ? $this->auth[$cat_id]['auth_mod'] : ''));
 			message_die(GENERAL_MESSAGE, $message);
 		}
 
@@ -419,5 +419,3 @@ class pafiledb_mcp extends pafiledb_public
 		*/
 	}
 }
-
-?>

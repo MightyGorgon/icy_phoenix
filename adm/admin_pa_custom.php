@@ -161,8 +161,8 @@ if($mode == 'addfield')
 		'L_FIELD_REGEX_INFO' => sprintf($lang['Field_regex_info'], '<a href="http://www.php.net/manual/en/function.preg-match.php" target="_blank">', '</a>'),
 		'L_FIELD_ORDER' => $lang['Field_order'],
 
-		'DATA' => ($field_type != INPUT && $field_type != TEXTAREA) ? TRUE : FALSE,
-		'REGEX' => ($field_type == INPUT || $field_type == TEXTAREA) ? TRUE : FALSE,
+		'DATA' => ($field_type != PA_INPUT && $field_type != PA_TEXTAREA) ? TRUE : FALSE,
+		'REGEX' => ($field_type == PA_INPUT || $field_type == PA_TEXTAREA) ? TRUE : FALSE,
 		'ORDER' => ($field_id) ? TRUE : FALSE,
 
 		'FIELD_NAME' => $data['custom_name'],
@@ -175,7 +175,7 @@ if($mode == 'addfield')
 }
 elseif($mode == 'add')
 {
-	$field_types = array(INPUT => $lang['Input'], TEXTAREA => $lang['Textarea'], RADIO => $lang['Radio'], SELECT => $lang['Select'], SELECT_MULTIPLE => $lang['Select_multiple'], CHECKBOX => $lang['Checkbox']);
+	$field_types = array(PA_INPUT => $lang['Input'], PA_TEXTAREA => $lang['Textarea'], PA_RADIO => $lang['Radio'], PA_SELECT => $lang['Select'], PA_SELECT_MULTIPLE => $lang['Select_multiple'], PA_CHECKBOX => $lang['Checkbox']);
 
 	$field_type_list = '<select name="field_type">';
 	foreach($field_types as $key => $value)
@@ -207,5 +207,3 @@ $template->display('admin');
 $pafiledb->_pafiledb();
 
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

@@ -249,5 +249,3 @@ if(!function_exists('cms_block_random_user'))
 }
 
 cms_block_random_user();
-
-?>

@@ -171,5 +171,3 @@ if(!function_exists('cms_block_jumpbox'))
 }
 
 cms_block_jumpbox();
-
-?>

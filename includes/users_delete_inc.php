@@ -163,5 +163,3 @@ while (isset($users_list[$i]['user_id']))
 	$name_list .= (!empty($name_list) ? ', ' : '<br />') . $username;
 	$i++;
 }
-
-?>

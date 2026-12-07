@@ -152,7 +152,7 @@ class pafiledb_functions
 	{
 		global $pafiledb_config;
 
-		srand((double) microtime() * 1000000);	// for older than version 4.2.0 of PHP
+		srand((float) microtime() * 1000000);	// for older than version 4.2.0 of PHP
 
 		do
 		{
@@ -510,7 +510,7 @@ function pafiledb_page_header($page_title)
 		'IS_AUTH_UPLOAD' => $is_auth_upload,
 		'IS_ADMIN' => (($user->data['user_level'] == ADMIN) && $user->data['session_logged_in']) ? true : 0,
 		//'IS_MOD' => $pafiledb->modules[$pafiledb->module_name]->is_moderator(),
-		'IS_MOD' => $pafiledb->modules[$pafiledb->module_name]->auth[$_REQUEST['cat_id']]['auth_mod'],
+		'IS_MOD' => $mcp_auth,
 		'IS_AUTH_MCP' => $mcp_auth,
 		'MCP_LINK' => $lang['pa_MCP'],
 		'U_MCP' => $mcp_url,
@@ -743,5 +743,3 @@ class user_info
 		$db->sql_freeresult($result);
 	}
 }
-
-?>

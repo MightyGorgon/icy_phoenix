@@ -119,5 +119,3 @@ $user = new user();
 $auth = new auth();
 unset($bbcode);
 $bbcode = new phpbb3_bbcode();
-
-?>

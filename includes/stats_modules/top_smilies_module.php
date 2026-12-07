@@ -180,5 +180,3 @@ else
 		$template->assign_block_vars('stats_row', $result_cache->get_block_array('topsmilies', $i));
 	}
 }
-
-?>

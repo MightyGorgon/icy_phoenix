@@ -364,5 +364,3 @@ function ip_mkdir($path)
 	}
 	return $result;
 }
-
-?>

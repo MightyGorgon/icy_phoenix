@@ -120,5 +120,3 @@ else
 
 	full_page_generation('profile_send_pass.tpl', $lang['Resend_activation_email'], '', '');
 }
-
-?>

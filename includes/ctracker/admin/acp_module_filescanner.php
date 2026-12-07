@@ -172,5 +172,3 @@ $template->assign_vars(array(
 $template->pparse('ct_body');
 
 unset($admin_filescan);
-
-?>

@@ -192,5 +192,3 @@ class class_db
 		}
 	}
 }
-
-?>

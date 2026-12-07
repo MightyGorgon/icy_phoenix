@@ -139,5 +139,3 @@ if(!function_exists('cms_block_random_topics'))
 }
 
 cms_block_random_topics();
-
-?>

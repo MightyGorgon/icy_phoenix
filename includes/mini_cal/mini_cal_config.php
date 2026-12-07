@@ -87,5 +87,3 @@ You should NOT modify any values below here.
 
 // DO NOT MODIFY THIS!
 define('MINI_CAL_DATE_PATTERNS', serialize(array('/%a/', '/%b/', '/%c/', '/%d/', '/%e/', '/%m/', '/%y/', '/%Y/', '/%H/', '/%k/', '/%h/', '/%l/', '/%i/', '/%s/', '/%p/')));
-
-?>

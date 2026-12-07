@@ -2686,5 +2686,3 @@ else
 }
 
 full_page_generation($template_to_parse, '', '', '');
-
-?>

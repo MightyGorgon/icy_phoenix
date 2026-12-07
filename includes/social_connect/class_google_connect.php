@@ -160,5 +160,3 @@ class GoogleConnect extends SocialConnect
 		$_POST['agreed'] = $_POST['privacy'] = 'true';
 	}
 }
-
-?>

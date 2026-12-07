@@ -177,7 +177,8 @@ if ((($action == 'searchuser') || sizeof(array_intersect(array_keys($_GET), $sea
 
 	$joined = explode('-', request_var('joined', ''));
 	$active = explode('-', request_var('active', ''));
-	$count = (request_var('count', '') !== '') ? request_var('count', 0) : '';
+	$count = request_var('count', '');
+	$count = ($count !== '') ? (int) $count : '';
 	$ipdomain = request_var('ip', '');
 
 	$find_key_match = array('lt' => '<', 'gt' => '>', 'eq' => '=');
@@ -456,7 +457,6 @@ if (($action == 'searchuser') && ($user->data['user_level'] == ADMIN))
 		'S_FIELD_NAME' => $field,
 		'S_SELECT_SINGLE' => $select_single,
 		'S_COUNT_OPTIONS' => $s_find_count,
-		'S_SORT_OPTIONS' => $s_sort_key,
 		'S_JOINED_TIME_OPTIONS' => $s_find_join_time,
 		'S_ACTIVE_TIME_OPTIONS' => $s_find_active_time,
 		'S_USER_SEARCH_ACTION' => append_sid(CMS_PAGE_MEMBERLIST, false, false, 'action=searchuser&amp;form=' . $form . '&amp;field=' . $field, implode('&amp;', $params))
@@ -925,4 +925,3 @@ function _sort_last_active($first, $second)
 	$lesser_than = ($sort_dir === 'd') ? -1 : 1;
 	return $lesser_than * (int) ($id_cache[$first]['last_visit'] - $id_cache[$second]['last_visit']);
 }
-?>

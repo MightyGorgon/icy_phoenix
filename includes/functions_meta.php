@@ -164,5 +164,3 @@ function create_meta_content()
 
 	return true;
 }
-
-?>

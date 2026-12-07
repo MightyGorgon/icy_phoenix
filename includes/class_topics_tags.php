@@ -588,5 +588,3 @@ class class_topics_tags
 	}
 
 }
-
-?>

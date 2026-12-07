@@ -470,5 +470,3 @@ function cms_role_langs()
 
 	return $role_langs;
 }
-
-?>

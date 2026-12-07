@@ -323,5 +323,3 @@ function move_uploaded_image($filename)
 
 	return 1;
 }
-
-?>

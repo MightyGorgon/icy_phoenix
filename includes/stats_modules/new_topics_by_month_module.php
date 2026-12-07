@@ -54,7 +54,7 @@ for ($i = 0; $i < $topics_count; $i= $i + $k)
 	{
 		$m[$j + 1] = 0;
 	}
-	for ($j = 0; $j < 12; $j++)
+	for ($j = 0; ($j < 12) && (($i + $j) < $topics_count); $j++)
 	{
 		if ($year == $topics_data[$i + $j]['aar'])
 		{
@@ -80,5 +80,3 @@ for ($i = 0; $i < $topics_count; $i= $i + $k)
 		'M12' => $m[12])
 	);
 }
-
-?>

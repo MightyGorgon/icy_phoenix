@@ -366,5 +366,3 @@ $db->sql_freeresult($result);
 
 $template->pparse('body');
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

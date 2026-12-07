@@ -226,5 +226,3 @@ if($error_msg != '')
 }
 
 $template->pparse('body');
-
-?>

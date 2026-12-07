@@ -52,5 +52,3 @@ if(!function_exists('cms_block_top_downloads'))
 }
 
 cms_block_top_downloads();
-
-?>

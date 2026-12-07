@@ -676,30 +676,6 @@ function get_cms_config($from_cache = true)
 	return $cms_config_vars;
 }
 
-if (!function_exists('htmlspecialchars_decode'))
-{
-	/**
-	* A wrapper for htmlspecialchars_decode
-	*/
-	function htmlspecialchars_decode($string, $quote_style = ENT_NOQUOTES)
-	{
-		return strtr($string, array_flip(get_html_translation_table(HTML_SPECIALCHARS, $quote_style)));
-	}
-}
-
-/**
-* html_entity_decode replacement (from php manual)
-*/
-if (!function_exists('html_entity_decode'))
-{
-	function html_entity_decode($given_html, $quote_style = ENT_QUOTES)
-	{
-		$trans_table = array_flip(get_html_translation_table(HTML_SPECIALCHARS, $quote_style));
-		$trans_table['&#39;'] = "'";
-		return (strtr($given_html, $trans_table));
-	}
-}
-
 /**
 * HTML Special Chars markup cleaning
 */
@@ -708,22 +684,6 @@ function htmlspecialchars_clean($string, $quote_style = ENT_NOQUOTES)
 	// Old version, to be verified why &amp; gets converted twice...
 	//return trim(str_replace(array('& ', '<', '%3C', '>', '%3E'), array('&amp; ', '&lt;', '&lt;', '&gt;', '&gt;'), htmlspecialchars_decode($string, $quote_style)));
 	return trim(str_replace(array('& ', '<', '%3C', '>', '%3E', '{IP_EAMP_ESCAPE}'), array('&amp; ', '&lt;', '&lt;', '&gt;', '&gt;', '&amp;'), htmlspecialchars_decode(str_replace('&amp;', '{IP_EAMP_ESCAPE}', $string), $quote_style)));
-}
-
-/**
-* Add slashes only if needed
-*/
-function ip_addslashes($string)
-{
-	return ($string);
-}
-
-/**
-* Strip slashes only if needed
-*/
-function ip_stripslashes($string)
-{
-	return ($string);
 }
 
 /**
@@ -741,10 +701,9 @@ function ip_mysql_escape($string)
 */
 function ip_utf8_decode($string)
 {
-	global $lang;
 	//$string = ($lang['ENCODING'] == 'utf8') ? $string : utf8_decode($string);
 	$string = mb_convert_encoding($string, 'ISO-8859-1');
-	
+
 	return $string;
 }
 
@@ -1030,8 +989,8 @@ function get_formatted_filesize($value, $string_only = true, $allowed_units = fa
 		'b' => array(
 			'min' => 0,
 			'index' => 0,
-			'si_unit' => 'BYTES', // Language index
-			'iec_unit' => 'BYTES', // Language index
+			'si_unit' => 'Bytes', // Language index
+			'iec_unit' => 'Bytes', // Language index
 			'precision' => 0
 		),
 	);
@@ -1072,7 +1031,7 @@ function get_formatted_filesize($value, $string_only = true, $allowed_units = fa
 		return $unit_info;
 	}
 
-	return $value . $unit_info['unit'];
+	return $value . ' ' . $unit_info['unit'];
 }
 
 /**
@@ -1170,7 +1129,7 @@ function _hash_gensalt_private($input, &$itoa64, $iteration_count_log2 = 6)
 	}
 
 	$output = '$H$';
-	$output .= $itoa64[min($iteration_count_log2 + ((PHP_VERSION >= 5) ? 5 : 3), 30)];
+	$output .= $itoa64[min($iteration_count_log2 + 5, 30)];
 	$output .= _hash_encode64($input, 6, $itoa64);
 
 	return $output;
@@ -1256,24 +1215,12 @@ function _hash_crypt_private($password, $setting, &$itoa64)
 	* consequently in lower iteration counts and hashes that are
 	* quicker to crack (by non-PHP code).
 	*/
-	if (PHP_VERSION >= 5)
+	$hash = md5($salt . $password, true);
+	do
 	{
-		$hash = md5($salt . $password, true);
-		do
-		{
-			$hash = md5($hash . $password, true);
-		}
-		while (--$count);
+		$hash = md5($hash . $password, true);
 	}
-	else
-	{
-		$hash = pack('H*', md5($salt . $password));
-		do
-		{
-			$hash = pack('H*', md5($hash . $password));
-		}
-		while (--$count);
-	}
+	while (--$count);
 
 	$output = substr($setting, 0, 12);
 	$output .= _hash_encode64($hash, 16, $itoa64);
@@ -1456,7 +1403,7 @@ function ip_clean_string($text, $charset = false, $extra_chars = false, $is_file
 	// Attempt to convert all HTML numeric entities.
 	if (preg_match('@\&\#\d+;@s', $text))
 	{
-		$text = preg_replace('~&#([0-9]+);~e', 'chr("\\1")', $text);
+		$text = preg_replace_callback('~&#([0-9]+);~', function($m) { return chr((int) $m[1]); }, $text);
 	}
 
 	// Convert back all HTML entities into their aliases
@@ -3062,7 +3009,9 @@ function format_date_mysql_php($mysql_date, $format = 'datetime', $output = 'mys
 
 		case 'time':
 			// Mighty Gorgon: we suppose time is always in the following format: hh:mm:ss
-			$mysql_date = empty($mysql_date) ? ('00' . $mysql_time_sep . '00' . $mysql_time_sep . '00') : (substr($mysql_date, 0, 2) . $mysql_time_sep . substr($mysql_date, 3, 2) . $mysql_time_sep . substr($mysql_date, 6, 2));
+			// If seconds are missing (hh:mm, e.g. from the timepicker) they are set to 00
+			$mysql_time_sec = (strlen($mysql_date) >= 8) ? substr($mysql_date, 6, 2) : '00';
+			$mysql_date = empty($mysql_date) ? ('00' . $mysql_time_sep . '00' . $mysql_time_sep . '00') : (substr($mysql_date, 0, 2) . $mysql_time_sep . substr($mysql_date, 3, 2) . $mysql_time_sep . $mysql_time_sec);
 			break;
 
 		default:
@@ -3536,6 +3485,29 @@ function board_stats()
 }
 
 /*
+* Check if the template used by a style is responsive (serves mobile devices by itself).
+* A template declares it by shipping a "responsive.cfg" file in its folder.
+* When true, the automatic switch to the mobile template is skipped.
+*/
+function template_is_responsive($style_id)
+{
+	$style_id = (int) $style_id;
+	if ($style_id <= 0)
+	{
+		return false;
+	}
+
+	$style_row = get_style($style_id, true);
+	if (empty($style_row) || empty($style_row['template_name']))
+	{
+		return false;
+	}
+
+	$template_name = basename($style_row['template_name']);
+	return @file_exists(IP_ROOT_PATH . 'templates/' . $template_name . '/responsive.cfg');
+}
+
+/*
 * Check if the browser is from a mobile device
 */
 function is_mobile()
@@ -3832,7 +3804,11 @@ function user_color_sql($user_id)
 function clear_user_color_cache($user_id)
 {
 	$dir = ((@file_exists(USERS_CACHE_FOLDER)) ? USERS_CACHE_FOLDER : @phpbb_realpath(USERS_CACHE_FOLDER));
-	@unlink($dir . 'sql_' . POST_USERS_URL . '_' . md5(user_color_sql($user_id)) . '.' . PHP_EXT);
+	$cache_file = $dir . 'sql_' . POST_USERS_URL . '_' . md5(user_color_sql($user_id)) . '.' . PHP_EXT;
+	if (file_exists($cache_file))
+	{
+		@unlink($cache_file);
+	}
 	return true;
 }
 
@@ -4257,7 +4233,10 @@ function empty_cache_folders($cache_folder = '', $files_per_step = 0)
 	$tpl_prefix = 'tpl_';
 
 	// Make sure the forum tree is deleted...
-	@unlink(MAIN_CACHE_FOLDER . CACHE_TREE_FILE);
+	if (file_exists(MAIN_CACHE_FOLDER . CACHE_TREE_FILE))
+	{
+		@unlink(MAIN_CACHE_FOLDER . CACHE_TREE_FILE);
+	}
 
 	$cache_dirs_array = array(MAIN_CACHE_FOLDER, CMS_CACHE_FOLDER, FORUMS_CACHE_FOLDER, POSTS_CACHE_FOLDER, SQL_CACHE_FOLDER, TOPICS_CACHE_FOLDER, USERS_CACHE_FOLDER);
 	$cache_dirs_array = ((empty($cache_folder) || !in_array($cache_folder, $cache_dirs_array)) ? $cache_dirs_array : array($cache_folder));
@@ -6173,6 +6152,17 @@ function msg_handler($errno, $msg_text, $errfile, $errline)
 			// Mighty Gorgon: if you want to report uninitialized variables, comment the "BREAK" below...
 		break;
 		case E_WARNING:
+			// PHP 8 promotes several former E_NOTICE-level issues (undefined array key/variable/
+			// offset/index, attempt to read a property on null, ...) to E_WARNING. This handler used
+			// to silently ignore those as E_NOTICE (see the case above); on PHP 8 they now get echoed
+			// directly below - before the page's own gzip output buffering has started - which
+			// corrupts the HTTP response when gzip_compress is enabled. Restore the old silent
+			// behaviour for these specific PHP8-only warnings:
+			if (preg_match('/^(Undefined array key|Undefined variable|Undefined offset|Undefined index|Attempt to read property)/', $msg_text))
+			{
+				return;
+			}
+
 			// Check the error reporting level and return if the error level does not match
 
 			// If DEBUG is defined to FALSE then return
@@ -6402,6 +6392,20 @@ function message_die($msg_code, $msg_text = '', $msg_title = '', $err_line = '',
 		// End session management
 	}
 
+	// Send the error status before the page header outputs any HTML.
+	if (($msg_code != CRITICAL_ERROR) && !headers_sent())
+	{
+		if (defined('STATUS_404'))
+		{
+			send_status_line(404, 'Not Found');
+		}
+
+		if (defined('STATUS_503'))
+		{
+			send_status_line(503, 'Service Unavailable');
+		}
+	}
+
 	// If the header hasn't been parsed yet... then do it!
 	if (!defined('HEADER_INC') && ($msg_code != CRITICAL_ERROR))
 	{
@@ -6528,16 +6532,6 @@ function message_die($msg_code, $msg_text = '', $msg_title = '', $err_line = '',
 
 	if ($msg_code != CRITICAL_ERROR)
 	{
-		if (defined('STATUS_404'))
-		{
-			send_status_line(404, 'Not Found');
-		}
-
-		if (defined('STATUS_503'))
-		{
-			send_status_line(503, 'Service Unavailable');
-		}
-
 		if (!empty($lang[$msg_text]))
 		{
 			$msg_text = $lang[$msg_text];
@@ -6715,5 +6709,3 @@ function truncate_html_string($text, $length, $ellipsis = '...')
 	}
 	return $clean_text;
 }
-
-?>

@@ -148,5 +148,3 @@ if (isset($_POST['submit']))
 }
 
 full_page_generation('tellafriend_body.tpl', '', '', '');
-
-?>

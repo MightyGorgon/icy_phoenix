@@ -370,5 +370,3 @@ function smilies_sort_multi_array_attachment($sort_array, $key, $sort_order)
 
 	return ($sort_array);
 }
-
-?>

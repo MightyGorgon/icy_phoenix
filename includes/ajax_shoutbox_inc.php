@@ -36,6 +36,9 @@ $response_type = (function_exists('json_decode') && is_array(json_decode('{"a":1
 // Lets see what we do, if nothing define show the shoutbox
 $action = request_var('act', '');
 
+// Chat room validation error: for AJAX requests it is returned in the JSON/XML response, otherwise a standard error page is shown
+$chat_room_error = '';
+
 if (!defined('AJAX_CHAT_ROOM'))
 {
 	$chat_room_sql = " s.shout_room = '' ";
@@ -50,28 +53,40 @@ if (!defined('AJAX_CHAT_ROOM'))
 		if ($chat_room_users_count < 2)
 		{
 			// Less than 2 users in chat room
-			message_die(GENERAL_ERROR, $lang['INVALID']);
+			$chat_room_error = $lang['INVALID'];
 		}
-		sort($chat_room_users);
-		$chat_last_user = 0;
-		foreach ($chat_room_users as $chat_user)
+		else
 		{
-			if ($chat_user <= $chat_last_user)
+			sort($chat_room_users);
+			$chat_last_user = 0;
+			foreach ($chat_room_users as $chat_user)
 			{
-				// Same user cannot be twice in a room or invalid user id
-				message_die(GENERAL_ERROR, $lang['INVALID']);
+				if ($chat_user <= $chat_last_user)
+				{
+					// Same user cannot be twice in a room or invalid user id
+					$chat_room_error = $lang['INVALID'];
+					break;
+				}
+				$chat_last_user = $chat_user;
 			}
-			$chat_last_user = $chat_user;
+			if (empty($chat_room_error) && ($user->data['user_level'] != ADMIN) && !in_array($user->data['user_id'], $chat_room_users))
+			{
+				// Current user is not in that chat room
+				$chat_room_error = $lang['Not_Auth_View'];
+			}
 		}
-		if (($user->data['user_level'] != ADMIN) && !in_array($user->data['user_id'], $chat_room_users))
+
+		if (empty($chat_room_error))
 		{
-			// Current user is not in that chat room
-			message_die(GENERAL_ERROR, $lang['Not_Auth_View']);
+			$chat_room = implode('|', $chat_room_users);
+			$private_chat = true;
+			$chat_room_sql = " s.shout_room = '|" . $chat_room . "|' ";
+			define('AJAX_CHAT_ROOM', true);
 		}
-		$chat_room = implode('|', $chat_room_users);
-		$private_chat = true;
-		$chat_room_sql = " s.shout_room = '|" . $chat_room . "|' ";
-		define('AJAX_CHAT_ROOM', true);
+		elseif (empty($action))
+		{
+			message_die(GENERAL_MESSAGE, $chat_room_error);
+		}
 	}
 }
 
@@ -97,6 +112,11 @@ if (!empty($action))
 
 	$error = AJAX_SHOUTBOX_NO_ERROR;
 	$error_msg = '';
+
+	if (!empty($chat_room_error))
+	{
+		pseudo_die(AJAX_SHOUTBOX_ERROR, $chat_room_error);
+	}
 
 	// JHL this is in the wrong place - we might need to send this information back to the Ajax caller - START
 	// Delete alert for poster if present
@@ -395,6 +415,8 @@ if (!empty($action))
 	{
 		$shouter = request_var('nm', '', true);
 		$message = request_var('co', '', true);
+		// Same limit enforced client side by the input maxlength
+		$message = utf8_substr($message, 0, 1000);
 		$shout_time = time();
 
 		// Flood Control
@@ -425,16 +447,20 @@ if (!empty($action))
 			$sql = "SELECT session_user_id
 					FROM " . AJAX_SHOUTBOX_SESSIONS_TABLE . "
 					WHERE " . $db->sql_in_set('session_user_id', $chat_room_users) . "
-						AND session_time < " . $time_ago . "
+						AND session_time >= " . $time_ago . "
 					ORDER BY session_user_id ASC";
 			$result = $db->sql_query($sql);
-			$row = $db->sql_fetchrowset($result);
+			$active_users = array();
+			while ($active_row = $db->sql_fetchrow($result))
+			{
+				$active_users[] = (int) $active_row['session_user_id'];
+			}
 			$db->sql_freeresult($result);
 
 			$alert_users_array = array();
 			foreach ($chat_room_users as $chat_room_user)
 			{
-				if (($chat_room_user != $user->data['user_id']) && !in_array($chat_room_user, $row))
+				if (($chat_room_user != $user->data['user_id']) && !in_array($chat_room_user, $active_users))
 				{
 					$alert_users_array[] = $chat_room_user;
 				}
@@ -519,7 +545,8 @@ if (!empty($action))
 						LIMIT " . $limit . ", 1";
 				$results = $db->sql_query($sql);
 				$row = $db->sql_fetchrowset($results);
-				$id = $row[0]['shout_id'];
+				$db->sql_freeresult($results);
+				$id = (!empty($row[0]['shout_id']) ? (int) $row[0]['shout_id'] : 0);
 
 				if ($id)
 				{
@@ -712,5 +739,3 @@ else
 {
 	$template->assign_var_from_handle('SHOUTBOX_BODY', 'shoutbox');
 }
-
-?>

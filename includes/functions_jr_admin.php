@@ -495,5 +495,3 @@ function check_acp_module_access()
 	}
 	return $is_allowed;
 }
-
-?>

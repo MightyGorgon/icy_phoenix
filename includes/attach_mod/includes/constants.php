@@ -53,5 +53,3 @@ define('QUOTA_UPLOAD_LIMIT', 1);
 define('QUOTA_PM_LIMIT', 2);
 
 define('ATTACH_VERSION', '2.4.1');
-
-?>

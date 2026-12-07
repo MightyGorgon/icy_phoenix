@@ -354,5 +354,3 @@ if (defined('BBCB_MG_SMALL'))
 	}
 	generate_smilies_row();
 }
-
-?>

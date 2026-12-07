@@ -45,5 +45,3 @@ for ($i = 0; $i < $lang_count; $i++)
 		'HOWMANY' => $lang_data[$i]['number'])
 	);
 }
-
-?>

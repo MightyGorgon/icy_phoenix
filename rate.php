@@ -93,5 +93,3 @@ switch($rate_mode)
 		page_footer();
 		break;
 }
-
-?>

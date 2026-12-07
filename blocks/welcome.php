@@ -33,5 +33,3 @@ if(!function_exists('cms_block_welcome'))
 }
 
 cms_block_welcome();
-
-?>

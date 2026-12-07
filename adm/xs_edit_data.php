@@ -260,5 +260,3 @@ for($i = 0; $i < sizeof($style_rowset); $i++)
 
 $template->pparse('body');
 xs_exit();
-
-?>

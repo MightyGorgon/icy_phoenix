@@ -1051,7 +1051,7 @@ elseif (($search_keywords != '') || ($search_author != '') || $search_id || ($se
 		$result_array = serialize($store_search_data);
 		unset($store_search_data);
 
-		mt_srand ((double) microtime() * 1000000);
+		mt_srand ((float) microtime() * 1000000);
 		$search_type = $search_id; //create a save
 		$search_id = mt_rand();
 
@@ -1368,7 +1368,7 @@ elseif (($search_keywords != '') || ($search_author != '') || $search_id || ($se
 
 		if ($show_results == 'posts')
 		{
-			if ($search_where == -1)
+			if (($search_where == -1) || ($search_where === 'Root'))
 			{
 				$is_auth_ary = auth(AUTH_ALL, AUTH_LIST_ALL, $user->data);
 			}
@@ -1422,7 +1422,7 @@ elseif (($search_keywords != '') || ($search_author != '') || $search_id || ($se
 
 			if ($show_results == 'posts')
 			{
-				if ($search_where == -1)
+				if (($search_where == -1) || ($search_where === 'Root'))
 				{
 					$is_auth = $is_auth_ary[$forum_id];
 				}
@@ -1998,5 +1998,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('search_body.tpl', $lang['Search'], '', '');
-
-?>

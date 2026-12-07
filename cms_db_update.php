@@ -213,5 +213,3 @@ switch ($mode)
 
 $cache->destroy('_cms_layouts_config');
 empty_cache_folders(CMS_CACHE_FOLDER);
-
-?>

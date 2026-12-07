@@ -37,5 +37,3 @@ if(!function_exists('cms_block_random_quote'))
 }
 
 cms_block_random_quote();
-
-?>

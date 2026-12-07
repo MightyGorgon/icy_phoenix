@@ -1476,5 +1476,3 @@ function success_message($text)
 	<p style="text-align: center;"><a href="<?php echo $_SERVER['SCRIPT_NAME'] . '?lg=' . $lg; ?>"><?php echo $lang['Return_ERC']; ?></a></p>
 <?php
 }
-
-?>

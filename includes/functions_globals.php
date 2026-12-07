@@ -84,5 +84,3 @@ function globals_addslashes()
 		@reset($_COOKIE);
 	}
 }
-
-?>

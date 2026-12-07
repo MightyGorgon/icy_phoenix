@@ -86,5 +86,3 @@ for ($i = 0; $i < $words_count && $j<=($return_limit); $i++)
 	);
 	$j++;
 }
-
-?>

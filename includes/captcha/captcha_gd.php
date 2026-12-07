@@ -2640,5 +2640,3 @@ class colour_manager
 		}
 	}
 }
-
-?>

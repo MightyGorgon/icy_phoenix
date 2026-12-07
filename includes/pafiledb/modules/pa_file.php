@@ -17,7 +17,7 @@
 
 class pafiledb_file extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $db, $cache, $config, $images, $user, $lang, $bbcode, $pafiledb_config, $template, $pafiledb_functions;
 
@@ -213,5 +213,3 @@ class pafiledb_file extends pafiledb_public
 		$this->display($lang['Download'], 'pa_file_body.tpl');
 	}
 }
-
-?>

@@ -149,5 +149,3 @@ if (!empty($mode))
 }
 
 redirect(append_sid(CMS_PAGE_FORUM, true));
-
-?>

@@ -771,5 +771,3 @@ function topic_list($box, $tpl='', $topic_rowset, $list_title='', $split_type = 
 	// assign value to the main template
 	$template->assign_vars(array($box => $res));
 }
-
-?>

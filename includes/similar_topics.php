@@ -182,5 +182,3 @@ for($i = 0; $i < $count_similar; $i++)
 } //for
 
 $template->assign_var_from_handle('SIMILAR_VIEWTOPIC', 'similar_viewtopic');
-
-?>

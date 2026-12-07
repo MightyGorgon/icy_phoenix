@@ -350,5 +350,3 @@ if($config['xs_show_news'] != false)
 
 	$template->assign_var_from_handle('XS_NEWS', 'news');
 }
-
-?>

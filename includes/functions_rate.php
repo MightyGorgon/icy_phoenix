@@ -909,5 +909,3 @@ function ratings_view_forum($topic_id)
 
 	return $row['average'];
 }
-
-?>

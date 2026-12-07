@@ -849,171 +849,143 @@ class ip_sql
 	}
 
 	/**
-	* Converts the DB to UTF-8
+	* Converts the DB to UTF-8 (utf8mb4: 4 bytes characters are supported)
+	* The conversion is done by the ip_utf8mb4 class, which is used also by _install/convert_utf8mb4.php
+	* Tables already converted are skipped, so it is safe to call it more than once
 	*/
 	function convert_utf8($echo_results = false)
 	{
 		global $db, $dbname, $table_prefix;
 
+		if (!class_exists('ip_utf8mb4'))
+		{
+			include_once(dirname(__FILE__) . '/class_utf8mb4.' . PHP_EXT);
+		}
+
 		$db->sql_return_on_error(true);
 
-		/*
-		*DATABASE*
+		$converter = new ip_utf8mb4($db, $dbname, $table_prefix, array('execute' => true, 'collation' => 'auto'), true);
+		if (empty($echo_results))
+		{
+			ob_start();
+		}
+		$result = $converter->run();
+		if (!empty($echo_results))
+		{
+			$converter->summary();
+		}
+		else
+		{
+			ob_end_clean();
+		}
 
-		*MYSQL*
-		https://dev.mysql.com/doc/refman/8.1/en/charset-database.html
+		$db->sql_return_on_error(false);
+		return $result;
+	}
 
-		CREATE DATABASE db_name
-		[[DEFAULT] CHARACTER SET charset_name]
-		[[DEFAULT] COLLATE collation_name]
-		
-		ALTER DATABASE db_name
-		[[DEFAULT] CHARACTER SET charset_name]
-		[[DEFAULT] COLLATE collation_name]
+	/**
+	* Adds the missing tables, columns and config values, using the current DB schema (schemas/mysql_schema.sql and schemas/mysql_basic.sql) as reference.
+	* Nothing is ever modified or removed: existing tables, columns and config values are left untouched.
+	* It is useful with databases restored or updated incompletely, where some tables/columns/configs are missing.
+	* Returns an array with the executed statements ('ok') and the failed ones ('errors').
+	*/
+	function sync_db()
+	{
+		global $db, $table_prefix;
 
-		*MARIADB*
-		https://mariadb.com/kb/en/setting-character-sets-and-collations/
-		
-		CREATE DATABASE czech_slovak_names 
-		CHARACTER SET = 'keybcs2'
-		COLLATE = 'keybcs2_bin';
+		$results = array('ok' => array(), 'errors' => array());
+		$db->sql_return_on_error(true);
+		$db->sql_query("SET default_storage_engine = MYISAM");
 
-		ALTER DATABASE czech_slovak_names COLLATE = 'keybcs2_general_ci';
-
-		https://mariadb.com/kb/en/alter-database/
-		ALTER {DATABASE | SCHEMA} [db_name]
-			[DEFAULT] CHARACTER SET [=] charset_name
-		| [DEFAULT] COLLATE [=] collation_name
-		| COMMENT [=] 'comment
-
-
-		*TABLE*
-
-		*MYSQL*
-		https://dev.mysql.com/doc/refman/8.1/en/charset-table.html
-
-		CREATE TABLE tbl_name (column_list)
-		[[DEFAULT] CHARACTER SET charset_name]
-		[COLLATE collation_name]]
-
-		ALTER TABLE tbl_name
-		[[DEFAULT] CHARACTER SET charset_name]
-		[COLLATE collation_name]
-
-		*MARIADB*
-		https://mariadb.com/kb/en/setting-character-sets-and-collations/
-
-		CREATE TABLE english_names (id INT, name VARCHAR(40)) 
-		CHARACTER SET 'utf8' 
-		COLLATE 'utf8_icelandic_ci';
-
-		If neither character set nor collation is provided, the database default will be used. If only the character set is provided, the default collation for that character set will be used . If only the collation is provided, the associated character set will be used. See Supported Character Sets and Collations.
-
-		ALTER TABLE table_name
-		CONVERT TO CHARACTER SET charset_name [COLLATE collation_name];
-		*/
-
-		/*
-		$sql = "ALTER DATABASE {$db->sql_escape($dbname)}
-			CHARACTER SET utf8
-			DEFAULT CHARACTER SET utf8
-			COLLATE utf8_bin
-			DEFAULT COLLATE utf8_bin";
-		*/
-		//$sql = "ALTER DATABASE {$db->sql_escape($dbname)} CHARACTER SET 'utf8' COLLATE 'utf8_bin'";
-
-		$sql = "ALTER DATABASE {$db->sql_escape($dbname)} DEFAULT CHARACTER SET = 'utf8' DEFAULT COLLATE = 'utf8_bin';";
-		$db->sql_query($sql);
-
-		$sql = "ALTER DATABASE {$db->sql_escape($dbname)} CHARACTER SET 'utf8' COLLATE 'utf8_bin';";
-		$db->sql_query($sql);
-
-		$sql = "SHOW TABLES";
-		$result = $db->sql_query($sql);
+		// Existing tables
+		$existing_tables = array();
+		$result = $db->sql_query("SHOW TABLES");
 		while ($row = $db->sql_fetchrow($result))
 		{
-			$table = reset($row);
-			//echo($table . "\n<br />\n<br />");
+			$existing_tables[reset($row)] = true;
+		}
+		$db->sql_freeresult($result);
 
-			// OLD CODE - BEGIN
-			/*
-			if (!empty($db->sql_escape($table)))
+		// Tables and columns
+		$schema = @file_get_contents(dirname(__FILE__) . '/../schemas/mysql_schema.sql');
+		if (!empty($schema) && preg_match_all('#CREATE TABLE `phpbb_([a-z0-9_]+)` \(((?:(?!CREATE TABLE).)*?)\n\s*\)([^;]*);#is', $schema, $matches, PREG_SET_ORDER))
+		{
+			for ($i = 0; $i < sizeof($matches); $i++)
 			{
-				$sql = "ALTER TABLE {$db->sql_escape($table)} DEFAULT CHARACTER SET = 'utf8' DEFAULT COLLATE = 'utf8_bin'";
-				$db->sql_query($sql);
-
-				$sql = "ALTER TABLE {$db->sql_escape($table)} CHARACTER SET 'utf8' COLLATE 'utf8_bin'";
-				$db->sql_query($sql);
-			}
-			*/
-			// OLD CODE - END
-
-			// NEW CODE - BEGIN
-			foreach ($row as $dummy => $table)
-			{
-				break; // Just populate $table
-			}
-
-			$sql = "ALTER TABLE {$db->sql_escape($table)} CHARACTER SET 'utf8' COLLATE 'utf8_bin'";
-			$db->sql_query($sql);
-			// NEW CODE - END
-
-
-			if (!empty($echo_results))
-			{
-				echo("&bull;&nbsp;Table&nbsp;<b style=\"color: #dd2222;\">$table</b> converted to UTF-8<br />\n");
-			}
-
-			if (!empty($db->sql_escape($table)))
-			{
-				$sql = "SHOW FIELDS FROM {$db->sql_escape($table)}";
-				$result_fields = $db->sql_query($sql);
-
-				while ($row_fields = $db->sql_fetchrow($result_fields))
+				$table = $table_prefix . $matches[$i][1];
+				$statements = array();
+				if (empty($existing_tables[$table]))
 				{
-					// These assignments don't work...
-					/*
-					$field_name = $row_fields[0];
-					$field_type = $row_fields[1];
-					$field_null = $row_fields[2];
-					$field_key = $row_fields[3];
-					$field_default = $row_fields[4];
-					$field_extra = $row_fields[5];
-					*/
-
-					$field_name = $row_fields['Field'];
-					$field_type = $row_fields['Type'];
-					$field_null = $row_fields['Null'];
-					$field_key = $row_fields['Key'];
-					$field_default = $row_fields['Default'];
-					$field_extra = $row_fields['Extra'];
-
-					// Let's remove BLOB and BINARY for now...
-					//if ((strpos(strtolower($field_type), 'char') !== false) || (strpos(strtolower($field_type), 'text') !== false) || (strpos(strtolower($field_type), 'blob') !== false) || (strpos(strtolower($field_type), 'binary') !== false))
-					if ((strpos(strtolower($field_type), 'char') !== false) || (strpos(strtolower($field_type), 'text') !== false))
+					$statements[] = 'CREATE TABLE `' . $table . '` (' . $matches[$i][2] . "\n)" . $matches[$i][3];
+				}
+				else
+				{
+					$existing_columns = array();
+					$result = $db->sql_query('SHOW COLUMNS FROM `' . $table . '`');
+					while ($row = $db->sql_fetchrow($result))
 					{
-						//$sql_fields = "ALTER TABLE {$db->sql_escape($table)} CHANGE " . $db->sql_escape($field_name) . " " . $db->sql_escape($field_name) . " " . $db->sql_escape($field_type) . " CHARACTER SET utf8 COLLATE utf8_bin";
+						$existing_columns[strtolower($row['Field'])] = true;
+					}
+					$db->sql_freeresult($result);
 
-						$sql_fields = "ALTER TABLE {$db->sql_escape($table)} CHANGE " . $db->sql_escape($field_name) . " " . $db->sql_escape($field_name) . " " . $db->sql_escape($field_type) . " CHARACTER SET 'utf8' COLLATE 'utf8_bin' " . (($field_null != 'YES') ? "NOT " : "") . "NULL DEFAULT " . (($field_default != 'None') ? ((!empty($field_default) || !is_null($field_default)) ? (is_string($field_default) ? ("'" . $db->sql_escape($field_default) . "'") : $field_default) : (($field_null != 'YES') ? "''" : "NULL")) : "''");
-						$db->sql_query($sql_fields);
-
-						if (!empty($echo_results))
+					$lines = explode("\n", $matches[$i][2]);
+					for ($j = 0; $j < sizeof($lines); $j++)
+					{
+						// Column definitions start with the column name between backticks, keys with PRIMARY/KEY/UNIQUE/etc...
+						if (preg_match('#^`([a-z0-9_]+)`\s+\S#i', trim($lines[$j]), $column) && empty($existing_columns[strtolower($column[1])]))
 						{
-							echo("\t&nbsp;&nbsp;&raquo;&nbsp;Field&nbsp;<b style=\"color: #4488aa;\">$field_name</b> (in table <b style=\"color: #009900;\">$table</b>) converted to UTF-8<br />\n");
+							$statements[] = 'ALTER TABLE `' . $table . '` ADD COLUMN ' . rtrim(trim($lines[$j]), ',');
 						}
 					}
 				}
-			}
 
-			if (!empty($echo_results))
+				for ($j = 0; $j < sizeof($statements); $j++)
+				{
+					if ($db->sql_query($statements[$j]))
+					{
+						$results['ok'][] = $statements[$j];
+					}
+					else
+					{
+						$error = $db->sql_error();
+						$results['errors'][] = array('sql' => $statements[$j], 'error' => $error['message']);
+					}
+				}
+			}
+		}
+
+		// Config values
+		$basic = @file_get_contents(dirname(__FILE__) . '/../schemas/mysql_basic.sql');
+		if (!empty($basic) && preg_match_all("#^INSERT INTO `phpbb_config` \(`config_name`, `config_value`\) VALUES \('([^']*)', (.*)\);\s*$#m", $basic, $matches, PREG_SET_ORDER))
+		{
+			$existing_config = array();
+			$result = $db->sql_query('SELECT config_name FROM `' . $table_prefix . 'config`');
+			while ($row = $db->sql_fetchrow($result))
 			{
-				echo("<br />\n");
-				flush();
+				$existing_config[$row['config_name']] = true;
+			}
+			$db->sql_freeresult($result);
+
+			for ($i = 0; $i < sizeof($matches); $i++)
+			{
+				if (empty($existing_config[$matches[$i][1]]))
+				{
+					$sql = 'INSERT INTO `' . $table_prefix . "config` (`config_name`, `config_value`) VALUES ('" . $matches[$i][1] . "', " . $matches[$i][2] . ')';
+					if ($db->sql_query($sql))
+					{
+						$results['ok'][] = $sql;
+					}
+					else
+					{
+						$error = $db->sql_error();
+						$results['errors'][] = array('sql' => $sql, 'error' => $error['message']);
+					}
+				}
 			}
 		}
 
 		$db->sql_return_on_error(false);
-		return true;
+		return $results;
 	}
 
 }
@@ -3029,6 +3001,13 @@ class ip_page
 		$table_update_options .= '<li><a href="' . ip_functions::append_sid(THIS_FILE . '?mode=clean_old_files' . $lang_append) . '"><span class="text_red">' . $lang['Clean_OldFiles_Explain'] . '</span></a><br /><span class="gensmall">' . $lang['ActionUndone'] . '</span><br /><br /></li>' . "\n";
 		$table_update_options .= '</ul></div>' . "\n";
 
+		// Convert DB to utf8mb4
+		$table_update_options .= '<br /><br />' . "\n";
+		$table_update_options .= '<span style="color: #ff00ff; font-weight: bold;">' . $lang['Convert_UTF8MB4'] . '</span><br />' . "\n";
+		$table_update_options .= '<div class="genmed"><br /><ul type="circle">' . "\n";
+		$table_update_options .= '<li><a href="' . ip_functions::append_sid(THIS_FILE . '?mode=convert_utf8mb4' . $lang_append) . '"><span class="text_red">' . $lang['Convert_UTF8MB4_Explain'] . '</span></a><br /><span class="gensmall">' . $lang['ActionUndone'] . '</span><br /><br /></li>' . "\n";
+		$table_update_options .= '</ul></div>' . "\n";
+
 		$table_update_options .= '</div>' . "\n";
 
 		$this->table_begin($lang['IP_Utilities'], '', 0, 'ip_tools');
@@ -3090,5 +3069,3 @@ class ip_page
 		return $lang_select;
 	}
 }
-
-?>

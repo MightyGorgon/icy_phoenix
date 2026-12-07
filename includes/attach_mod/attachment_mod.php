@@ -73,5 +73,3 @@ if(defined('ATTACH_PM'))
 */
 
 $upload_dir = get_upload_dir(false);
-
-?>

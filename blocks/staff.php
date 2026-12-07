@@ -65,5 +65,3 @@ if(!function_exists('cms_block_staff'))
 }
 
 cms_block_staff();
-
-?>

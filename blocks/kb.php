@@ -291,5 +291,3 @@ if(!function_exists('cms_block_kb'))
 }
 
 cms_block_kb();
-
-?>

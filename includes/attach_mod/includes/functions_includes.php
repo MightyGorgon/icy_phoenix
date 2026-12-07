@@ -340,5 +340,3 @@ function generate_liw_img_popup($image_source, $image_width = '', $image_height 
 	return $return;
 }
 // Limit Image Width MOD --- END
-
-?>

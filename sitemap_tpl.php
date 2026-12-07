@@ -126,5 +126,3 @@ if(function_exists(ob_gzhandler) && ($config['gzip_compress'] == 1))
 }
 header("Content-type: text/xml");
 $template->pparse('body');
-
-?>

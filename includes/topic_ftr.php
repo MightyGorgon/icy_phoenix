@@ -82,5 +82,3 @@ function ftr_insert_read_topic($target_user)
 	return true;
 }
 /* functions_ftr.php - END */
-
-?>

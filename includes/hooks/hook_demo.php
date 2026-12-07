@@ -19,5 +19,3 @@ $template->assign_vars(array(
 	'HOOK_DEMO' => $hook_demo,
 	)
 );
-
-?>

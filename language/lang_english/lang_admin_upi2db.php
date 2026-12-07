@@ -67,5 +67,3 @@ $lang = array_merge($lang, array(
 	'max_mark_posts_explain' => 'The maximum number of posts a user can mark.',
 	)
 );
-
-?>

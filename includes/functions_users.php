@@ -660,5 +660,3 @@ function get_birthdays_list_email()
 
 	return $birthdays_list;
 }
-
-?>

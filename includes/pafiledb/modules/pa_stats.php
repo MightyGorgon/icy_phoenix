@@ -17,7 +17,7 @@
 
 class pafiledb_stats extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $template, $lang, $config, $pafiledb_config, $db, $images, $user;
 
@@ -113,9 +113,9 @@ class pafiledb_stats extends pafiledb_public
 		}
 		$db->sql_freeresult($result);
 
-		$avg = @round($total_rating/$total_votes);
+		$avg = (!empty($total_votes) ? round($total_rating / $total_votes) : 0);
 
-		$avgdls = @round($totaldls/$num['files']);
+		$avgdls = (!empty($num['files']) ? round($totaldls / $num['files']) : 0);
 
 		setup_extra_lang(array('lang_pafiledb'));
 
@@ -278,5 +278,3 @@ class pafiledb_stats extends pafiledb_public
 		$this->display($lang['Download'], 'pa_stats_body.tpl');
 	}
 }
-
-?>

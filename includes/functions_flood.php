@@ -99,5 +99,3 @@ function update_flood_time_email()
 
 	return true;
 }
-
-?>

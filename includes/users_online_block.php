@@ -217,5 +217,3 @@ $l_online_users = sprintf($l_t_user_s, $total_online_users) . ' ';
 $l_online_users .= sprintf($l_r_user_s, $logged_visible_online);
 $l_online_users .= sprintf($l_h_user_s, $logged_hidden_online);
 $l_online_users .= sprintf($l_g_user_s, $guests_online);
-
-?>

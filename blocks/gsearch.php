@@ -47,5 +47,3 @@ if(!function_exists('cms_block_gsearch'))
 }
 
 cms_block_gsearch();
-
-?>

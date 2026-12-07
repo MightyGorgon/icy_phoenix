@@ -105,5 +105,3 @@ if (defined('IP_INSTALLED') || defined('PHPBB_INSTALLED'))
 	exit;
 	*/
 }
-
-?>

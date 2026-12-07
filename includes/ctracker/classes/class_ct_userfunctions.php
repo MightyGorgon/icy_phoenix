@@ -585,5 +585,3 @@ class ct_userfunctions
 	}
 
 }
-
-?>

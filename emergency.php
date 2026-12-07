@@ -268,7 +268,7 @@ else
 * Send some vars to the template
 */
 $template->assign_vars(array(
-	'YEAR' => date(Y),
+	'YEAR' => date('Y'),
 	'BACKUP' => $save_status,
 	'PHP_EXT' => PHP_EXT,
 	'RESTORE_OUTPUT' => ($saved_now)? '<a href="emergency.php?mode=restore" style="color:#FDFF00">&raquo; Click here to restore configuration table now! &laquo;</a>': ''
@@ -286,5 +286,3 @@ if (!empty($db))
 {
 	$db->sql_close();
 }
-
-?>

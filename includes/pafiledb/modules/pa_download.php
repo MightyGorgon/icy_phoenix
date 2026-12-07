@@ -17,7 +17,7 @@
 
 class pafiledb_download extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $db, $config, $template, $theme, $user, $lang;
 		global $gen_simple_header, $starttime, $debug;
@@ -358,5 +358,3 @@ function pa_redirect($file_url)
 	header('Location: ' . $file_url);
 	exit;
 }
-
-?>

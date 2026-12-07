@@ -143,5 +143,3 @@ $ct_userspm_def = array(
 	'printerxp',
 	'kololos',
 );
-
-?>

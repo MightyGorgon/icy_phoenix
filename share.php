@@ -125,5 +125,3 @@ $template->assign_vars(array(
 $gen_simple_header = true;
 $meta_content['page_title'] = $topic_title;
 full_page_generation('share_body.tpl', $meta_content['page_title'], '', '');
-
-?>

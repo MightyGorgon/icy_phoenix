@@ -84,5 +84,3 @@ else
 	}
 }
 $template->assign_var_from_handle('FRIENDS_ONLINE', 'friends_online');
-
-?>

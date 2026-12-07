@@ -19,5 +19,3 @@ if (empty($lang) || !is_array($lang))
 }
 
 $lang['DEMO_VAR'] = 'DEMO VAR';
-
-?>

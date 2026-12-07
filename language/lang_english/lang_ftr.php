@@ -72,5 +72,3 @@ $lang = array_merge($lang, array(
 	'Ftr_active_2' => 'You Have Activated FTR!',
 	)
 );
-
-?>

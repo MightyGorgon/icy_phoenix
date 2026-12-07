@@ -450,5 +450,3 @@ function validate_optional_fields(&$icq, &$aim, &$msnm, &$yim, &$skype, &$websit
 
 	return;
 }
-
-?>

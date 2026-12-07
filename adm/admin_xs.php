@@ -29,5 +29,3 @@ define('IN_XS', true);
 define('XS_ADMIN_OVERRIDE', true);
 include_once('xs_include.' . PHP_EXT);
 return;
-
-?>

@@ -51,5 +51,3 @@ $template->assign_block_vars('left_nav', array(
 
 $template->pparse('body');
 xs_exit();
-
-?>

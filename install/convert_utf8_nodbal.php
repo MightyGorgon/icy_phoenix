@@ -89,5 +89,3 @@ $db->close();
 
 flush();
 die('<br /><br />Conversion completed successfully, you can now proceed with the update.');
-
-?>

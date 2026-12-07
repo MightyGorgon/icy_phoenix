@@ -169,5 +169,3 @@ for ($i = 0; $i < $num_attachments; $i++)
 		)
 	);
 }
-
-?>

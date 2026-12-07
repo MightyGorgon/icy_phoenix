@@ -60,5 +60,3 @@ $action_mod = explode('?', $action);
 
 $pafiledb->module($actions[$action_mod[0]]);
 $pafiledb->modules[$actions[$action_mod[0]]]->main($action_mod[1]);
-
-?>

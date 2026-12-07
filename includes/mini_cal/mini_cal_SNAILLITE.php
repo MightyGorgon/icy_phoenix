@@ -306,5 +306,3 @@ $template->assign_vars(array(
 	'U_MINI_CAL_ADD_EVENT' => append_sid(IP_ROOT_PATH . 'calendar.' . PHP_EXT . '?action=Cal_add_event')
 	)
 );
-
-?>

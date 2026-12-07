@@ -543,5 +543,3 @@ function clear_clean_forum_name($forum_id = 0)
 	$result = $db->sql_query($sql);
 	return true;
 }
-
-?>

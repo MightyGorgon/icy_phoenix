@@ -385,5 +385,3 @@ switch($pmaction)
 		break;
 	}
 }
-
-?>

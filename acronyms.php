@@ -51,5 +51,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('acronym_body.tpl', $lang['Acronyms'], '', '');
-
-?>

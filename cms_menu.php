@@ -1076,5 +1076,3 @@ elseif (($mode == 'menu_list') || ($mode == false))
 }
 
 full_page_generation($template_to_parse, $lang['Home'], '', '');
-
-?>

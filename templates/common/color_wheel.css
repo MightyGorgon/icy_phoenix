@@ -110,3 +110,269 @@ div#pick_c8 {
 .wtxt {
 	color: #ffffff;
 }
+
+.customicy-color-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	padding: 16px;
+	text-align: left;
+}
+
+.customicy-color-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 240px;
+	max-width: 100%;
+}
+
+#customicy_color_wheel {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 50%;
+	cursor: crosshair;
+	touch-action: none;
+}
+
+#customicy_color_wheel:focus-visible {
+	outline: 3px solid #3366ff;
+	outline-offset: 4px;
+}
+
+.customicy-color-entry, .customicy-color-select {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.customicy-color-picker .customicy-color-swatch {
+	display: inline-block;
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	border: 1px solid #888888;
+	border-radius: 3px;
+}
+
+.customicy-color-targets {
+	flex: 1;
+	min-width: 220px;
+}
+
+.customicy-color-targets p {
+	max-width: 480px;
+	margin: 0 0 16px;
+}
+
+.customicy-color-target {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 8px 0;
+	border-bottom: 1px solid #cccccc;
+}
+
+.customicy-color-target > label:first-child {
+	min-width: 150px;
+}
+
+.customicy-color-picker input[type="color"] {
+	width: 40px;
+	height: 30px;
+	padding: 1px;
+}
+
+.customicy-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+.customicy-editor .customicy-settings {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: 16px;
+	padding: 16px;
+}
+
+.customicy-editor .customicy-panel {
+	min-width: 0;
+	margin: 0;
+	padding: 16px;
+	border: 1px solid #c9d2df;
+	border-radius: 10px;
+}
+
+.customicy-editor .customicy-panel legend {
+	padding: 0 8px;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+.customicy-editor .customicy-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.customicy-editor .customicy-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.customicy-editor .customicy-field-wide {
+	grid-column: 1 / -1;
+}
+
+.customicy-editor .customicy-field[hidden] {
+	display: none;
+}
+
+.customicy-value-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.customicy-editor .customicy-value-row input {
+	min-width: 0;
+	flex: 1;
+}
+
+.customicy-value-row output {
+	min-width: 48px;
+	font-size: 12px;
+	white-space: nowrap;
+	text-align: right;
+}
+
+.customicy-editor input[type="range"] {
+	width: 100%;
+	margin: 6px 0;
+	accent-color: #2859a5;
+	cursor: pointer;
+}
+
+.customicy-center {
+	padding: 8px 10px;
+	border: 1px solid #aebccc;
+	border-radius: 6px;
+	background: #ffffff;
+	color: #2859a5;
+	cursor: pointer;
+}
+
+.customicy-center:focus-visible {
+	outline: 2px solid #3366ff;
+	outline-offset: 2px;
+}
+
+.customicy-control-help {
+	margin: 0;
+	line-height: 1.5;
+}
+
+.customicy-editor .customicy-field label {
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.customicy-editor select, .customicy-editor input[type="text"], .customicy-editor input[type="number"] {
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 8px 10px;
+	border: 1px solid #aebccc;
+	border-radius: 6px;
+	font-size: 13px;
+}
+
+.customicy-editor .customicy-field select, .customicy-editor .customicy-field input {
+	width: 100%;
+}
+
+.customicy-editor select:focus-visible, .customicy-editor input:focus-visible {
+	outline: 2px solid #3366ff;
+	outline-offset: 2px;
+}
+
+.customicy-editor .customicy-preview-row > td {
+	position: sticky;
+	top: 8px;
+	z-index: 2;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.customicy-preview {
+	padding: 16px;
+	text-align: center;
+}
+
+.customicy-preview-image {
+	padding: 12px;
+	border: 1px solid #d5dce5;
+	border-radius: 8px;
+	background: #ffffff;
+}
+
+.customicy-editor #preview_your_pic {
+	max-width: 100%;
+	height: auto;
+}
+
+.customicy-editor #preview_your_pic[aria-busy="true"] {
+	opacity: 0.6;
+}
+
+.customicy-preview-actions {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.customicy-editor .customicy-download {
+	display: inline-block;
+	padding: 9px 16px;
+	border-radius: 6px;
+	background: #2859a5;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.customicy-links {
+	margin-top: 12px;
+	text-align: left;
+}
+
+.customicy-links summary {
+	cursor: pointer;
+	font-size: 12px;
+}
+
+.customicy-links label, .customicy-links input {
+	display: block;
+	width: 100%;
+	margin-top: 8px;
+}
+
+@media (max-width: 700px) {
+	.customicy-editor .customicy-settings {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 12px;
+	}
+}

@@ -255,5 +255,3 @@ $template->assign_vars(array(
 
 $template->pparse('body');
 include('page_footer_admin.' . PHP_EXT);
-
-?>

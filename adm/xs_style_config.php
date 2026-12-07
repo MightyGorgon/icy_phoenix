@@ -165,5 +165,3 @@ $template->assign_block_vars('nav_left',array('ITEM' => '&raquo; <a href="' . ap
 $template->set_filenames(array('body' => XS_TPL_PATH . 'style_config.tpl'));
 $template->pparse('body');
 xs_exit();
-
-?>

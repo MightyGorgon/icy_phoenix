@@ -88,5 +88,3 @@ if (!empty($words_array))
 
 	$template->assign_var_from_handle('FORUM_WORDGRAPH', 'forum_wordgraph');
 }
-
-?>

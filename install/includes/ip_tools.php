@@ -25,7 +25,7 @@ else
 
 if (!defined('IP_DB_UPDATE'))
 {
-	$mode_array = array('start', 'chmod', 'clean_old_files', 'fix_birthdays', 'fix_constants', 'fix_forums', 'fix_images_album', 'fix_posts', 'fix_posts_ip2', 'fix_signatures', 'fix_signatures_ip2', 'ren_move_images', 'add_uploaded_images_to_db', 'update_phpbb', 'update');
+	$mode_array = array('start', 'chmod', 'clean_old_files', 'fix_birthdays', 'fix_constants', 'fix_forums', 'fix_images_album', 'fix_posts', 'fix_posts_ip2', 'fix_signatures', 'fix_signatures_ip2', 'ren_move_images', 'add_uploaded_images_to_db', 'update_phpbb', 'update', 'convert_utf8mb4');
 }
 else
 {
@@ -544,6 +544,20 @@ switch ($mode_test)
 		{
 			$page_framework->convert_forums();
 		}
+		// Add missing tables, columns and config values (existing data is never modified)
+		$sync_results = $ip_sql->sync_db();
+		for ($i = 0; $i < sizeof($sync_results['ok']); $i++)
+		{
+			$sql_results_ok .= '<li>' . htmlspecialchars($sync_results['ok'][$i]) . '<br /> +++ <span style="color:' . $page_framework->color_ok . ';"><b>' . $lang['Successful'] . '</b></span> (' . $lang['DBUpdate_SchemaSync'] . ')<br /><br /></li>' . "\n";
+		}
+		for ($i = 0; $i < sizeof($sync_results['errors']); $i++)
+		{
+			$sql_results_error .= '<li>' . htmlspecialchars($sync_results['errors'][$i]['sql']) . '<br /> +++ <span style="color:' . $page_framework->color_error . ';"><b>' . $lang['Error'] . ':</b></span> ' . htmlspecialchars($sync_results['errors'][$i]['error']) . '<br /><br /></li>' . "\n";
+		}
+		// Conversion to utf8mb4 (tables already converted are skipped)
+		ob_start();
+		$utf8mb4_result = $ip_sql->convert_utf8(true);
+		$utf8mb4_log = ob_get_clean();
 		if (function_exists('empty_cache_folders'))
 		{
 			empty_cache_folders();
@@ -555,9 +569,42 @@ switch ($mode_test)
 		echo('<br /><br />' . "\n");
 		echo('<b>' . $lang['DBUpdate_Success'] . ':</b><br />' . "\n");
 		$page_framework->spoiler('sql_ok', '<ul>' . $sql_results_ok . '</ul>' . "\n");
+		echo('<br /><br />' . "\n");
+		echo('<b>' . $lang['DBUpdate_UTF8MB4'] . ':</b><br />' . "\n");
+		if (!$utf8mb4_result)
+		{
+			echo('<span style="color:' . $page_framework->color_error . ';"><b>' . $lang['DBUpdate_UTF8MB4_Error'] . '</b></span><br />' . "\n");
+		}
+		$page_framework->spoiler('sql_utf8mb4', $utf8mb4_log);
 		echo('</div>' . "\n");
 		$page_framework->table_end();
 		echo('<br /><br /><br /><br />' . "\n");
+		$box_message = $lang['UpdateCompleted'] . '<br /><br />' . sprintf($lang['ClickReturn'], '<a href="' . $ip_functions->append_sid(THIS_FILE) . '">', '</a>');
+		$page_framework->box('green', 'green', $box_message);
+		echo('<br /><br />' . "\n");
+		$page_framework->page_footer(false);
+		break;
+
+	case 'convert_utf8mb4':
+
+		$page_framework->page_header($lang['IcyPhoenix'], '', false, false);
+		echo('<br /><br />' . "\n");
+		$box_message = $lang['UpdateInProgress'];
+		$page_framework->box('yellow', 'red', $box_message);
+		echo('<br /><br />' . "\n");
+		ob_start();
+		$utf8mb4_result = $ip_sql->convert_utf8(true);
+		$utf8mb4_log = ob_get_clean();
+		$page_framework->table_begin($lang['Convert_UTF8MB4'], 'row-post');
+		echo('<div class="post-text">' . "\n");
+		if (!$utf8mb4_result)
+		{
+			echo('<span style="color:' . $page_framework->color_error . ';"><b>' . $lang['DBUpdate_UTF8MB4_Error'] . '</b></span><br />' . "\n");
+		}
+		echo($utf8mb4_log);
+		echo('</div>' . "\n");
+		$page_framework->table_end();
+		echo('<br /><br />' . "\n");
 		$box_message = $lang['UpdateCompleted'] . '<br /><br />' . sprintf($lang['ClickReturn'], '<a href="' . $ip_functions->append_sid(THIS_FILE) . '">', '</a>');
 		$page_framework->box('green', 'green', $box_message);
 		echo('<br /><br />' . "\n");
@@ -578,5 +625,3 @@ switch ($mode_test)
 }
 
 exit;
-
-?>

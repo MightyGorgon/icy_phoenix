@@ -276,5 +276,3 @@ function execute_privmsgs_attachment_handling($mode)
 		$attachment_mod['pm']->privmsgs_attachment_mod($mode);
 	}
 }
-
-?>

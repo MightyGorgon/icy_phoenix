@@ -48,5 +48,3 @@ if(!function_exists('cms_block_style'))
 }
 
 cms_block_style();
-
-?>

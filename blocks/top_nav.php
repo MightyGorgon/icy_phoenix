@@ -19,5 +19,3 @@ if (!defined('IN_ICYPHOENIX'))
 {
 	die('Hacking attempt');
 }
-
-?>

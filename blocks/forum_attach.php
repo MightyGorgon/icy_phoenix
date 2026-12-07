@@ -126,5 +126,3 @@ if(!function_exists('cms_block_forum_attach'))
 }
 
 cms_block_forum_attach();
-
-?>

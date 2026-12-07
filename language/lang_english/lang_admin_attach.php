@@ -243,5 +243,3 @@ $lang = array_merge($lang, array(
 	'Auth_download' => 'Download Files',
 	)
 );
-
-?>

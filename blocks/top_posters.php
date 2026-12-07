@@ -60,5 +60,3 @@ if(!function_exists('cms_block_top_posters'))
 }
 
 cms_block_top_posters();
-
-?>

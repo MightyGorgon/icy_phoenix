@@ -332,5 +332,3 @@ foreach ($letters_array as $letter)
 // Topics Sorting - END
 
 full_page_generation($template_to_parse, $meta_content['page_title'], $meta_content['description'], $meta_content['keywords']);
-
-?>

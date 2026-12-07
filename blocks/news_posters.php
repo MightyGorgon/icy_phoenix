@@ -217,5 +217,3 @@ if(!function_exists('cms_block_news_posters'))
 }
 
 cms_block_news_posters();
-
-?>

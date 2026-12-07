@@ -420,5 +420,3 @@ function clear_clean_topic_title($topic_id = 0, $forum_id = 0)
 
 	return true;
 }
-
-?>

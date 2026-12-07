@@ -324,5 +324,3 @@ foreach ($js_lang as $k => $v)
 $lang['JAVASCRIPT_LANG_VARS'] = $javascript_lang_vars;
 unset($js_lang);
 // JavaScript Text - END
-
-?>

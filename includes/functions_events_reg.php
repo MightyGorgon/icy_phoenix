@@ -146,5 +146,3 @@ function check_reg_active($topic_id)
 	}
 	return true;
 }
-
-?>

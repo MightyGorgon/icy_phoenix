@@ -60,5 +60,3 @@ if(!function_exists('cms_block_flash'))
 }
 
 cms_block_flash();
-
-?>

@@ -146,5 +146,3 @@ if(!function_exists('cms_block_calendar_events'))
 }
 
 cms_block_calendar_events();
-
-?>

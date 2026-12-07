@@ -122,5 +122,3 @@ if(!function_exists('cms_block_random_topics_ver'))
 }
 
 cms_block_random_topics_ver();
-
-?>

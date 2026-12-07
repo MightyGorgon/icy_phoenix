@@ -35,5 +35,3 @@ check_page_auth($cms_page['page_id'], $cms_auth_level);
 setup_extra_lang(array('lang_policies'));
 
 full_page_generation('cookie_policy_body.tpl', $lang['COOKIE_POLICY_TITLE'], '', '');
-
-?>

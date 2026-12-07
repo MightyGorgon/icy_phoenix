@@ -39,5 +39,3 @@ if(!function_exists('cms_block_search'))
 }
 
 cms_block_search();
-
-?>

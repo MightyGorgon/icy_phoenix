@@ -546,5 +546,3 @@ $lang = array_merge($lang, array(
 	'dbmntc_Invalid_Option' => 'Invalid Option',
 	)
 );
-
-?>

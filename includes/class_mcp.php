@@ -55,7 +55,9 @@ class class_mcp
 
 		$sql = "SELECT user_posts FROM " . USERS_TABLE . " WHERE user_id = " . (int) $user_id;
 		$result = $db->sql_query($sql);
-		if ($row = $db->sql_fetchrow($result))
+		$row = $db->sql_fetchrow($result);
+		$db->sql_freeresult($result);
+		if ($row)
 		{
 			if ($row['user_posts'] >= (int) $posts_number)
 			{
@@ -65,9 +67,8 @@ class class_mcp
 			{
 				$posts_sql = "UPDATE " . USERS_TABLE . " SET user_posts = 0 WHERE user_id = " . $user_id;
 			}
-			$result = $db->sql_query($posts_sql);
+			$db->sql_query($posts_sql);
 		}
-		$db->sql_freeresult($result);
 
 		return true;
 	}
@@ -1588,5 +1589,3 @@ class class_mcp
 	}
 
 }
-
-?>

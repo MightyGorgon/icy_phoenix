@@ -519,5 +519,3 @@ function atatwalk($var_array)
 	}
 	return $complete_post;
 }
-
-?>

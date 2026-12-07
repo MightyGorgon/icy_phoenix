@@ -613,5 +613,3 @@ if (DIGEST_SHOW_SUMMARY)
 
 set_config('cron_digests_last_run', time());
 set_config('cron_lock_hour', 0);
-
-?>

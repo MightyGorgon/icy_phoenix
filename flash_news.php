@@ -154,5 +154,3 @@ else
 
 $db->sql_close();
 exit;
-
-?>

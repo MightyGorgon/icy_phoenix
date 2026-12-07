@@ -244,5 +244,3 @@ class class_users
 	}
 
 }
-
-?>

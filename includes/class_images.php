@@ -370,5 +370,3 @@ class class_images
 		return true;
 	}
 }
-
-?>

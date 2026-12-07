@@ -17,7 +17,7 @@
 
 class pafiledb_main extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $template, $pafiledb_config, $debug, $lang, $config, $theme, $images;
 		$template->assign_vars(array(
@@ -43,5 +43,3 @@ class pafiledb_main extends pafiledb_public
 		$this->display($lang['Download'], 'pa_main_body.tpl');
 	}
 }
-
-?>

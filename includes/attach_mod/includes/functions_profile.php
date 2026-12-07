@@ -238,5 +238,3 @@ function display_upload_attach_box_limits($user_id, $group_id = 0)
 		)
 	);
 }
-
-?>

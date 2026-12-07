@@ -762,5 +762,3 @@ if ($templated)
 	$template->pparse('body');
 	include('page_footer_admin.' . PHP_EXT);
 }
-
-?>

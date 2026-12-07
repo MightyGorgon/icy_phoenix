@@ -81,5 +81,3 @@ $template->assign_vars(array(
 
 // Generate the page
 $template->pparse('ct_body');
-
-?>

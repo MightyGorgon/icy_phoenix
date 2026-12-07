@@ -41,5 +41,3 @@ $template->assign_block_vars('av_posts', array(
 	'AVPOSTS' => $avposts
 	)
 );
-
-?>

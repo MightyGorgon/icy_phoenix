@@ -588,5 +588,3 @@ echo '</td></tr></table>';
 flush();
 }
 // UPDATE IF - END
-
-?>

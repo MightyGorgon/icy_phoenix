@@ -99,5 +99,3 @@ $db->clear_cache();
 
 message_die(GENERAL_MESSAGE,'<b>Done!</b><br /><br />The following list-entries have been removed from your searchtables:<br /><br />' . $exclude_list);
 //echo $exclude_list .'<br />'. $common_word_id;
-
-?>

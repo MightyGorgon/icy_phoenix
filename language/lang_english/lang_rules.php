@@ -52,5 +52,3 @@ There will be no excessive use of profanity. Any excessive uncalled-for language
 </ol><br /><br />
 Thanks,<br />
 The Staff');
-
-?>

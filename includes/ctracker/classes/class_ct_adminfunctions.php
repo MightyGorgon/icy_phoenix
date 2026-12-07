@@ -653,5 +653,3 @@ class ct_adminfunctions
 		$result = $db->sql_query($sql);
 	}
 }
-
-?>

@@ -45,11 +45,9 @@ define('PA_AUTH_COMMENT_EDIT', 10);
 define('PA_AUTH_COMMENT_DELETE', 11);
 
 //Field Types
-define('INPUT', 0);
-define('TEXTAREA', 1);
-define('RADIO', 2);
-define('SELECT', 3);
-define('SELECT_MULTIPLE', 4);
-define('CHECKBOX', 5);
-
-?>
+define('PA_INPUT', 0);
+define('PA_TEXTAREA', 1);
+define('PA_RADIO', 2);
+define('PA_SELECT', 3);
+define('PA_SELECT_MULTIPLE', 4);
+define('PA_CHECKBOX', 5);

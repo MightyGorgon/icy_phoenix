@@ -305,5 +305,3 @@ class calendarSuite
 
 	// end of class
 }
-
-?>

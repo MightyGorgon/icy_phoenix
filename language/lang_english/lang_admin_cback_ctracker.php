@@ -328,4 +328,3 @@ $lang = array_merge($lang, array(
 	'ctracker_rec_pab' => '<span class="gen">Recovery is not available before you have made a successful Backup!</span>',
 	)
 );
-?>

@@ -274,5 +274,3 @@ if(!function_exists('cms_block_ads_tla_new'))
 }
 
 cms_block_ads_tla_new();
-
-?>

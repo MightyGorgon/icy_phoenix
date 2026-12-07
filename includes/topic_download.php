@@ -95,5 +95,3 @@ header('Content-Disposition: attachment;filename="' . $filename . '"');
 header('Content-Transfer-Encoding: plain/text');
 header('Content-Length: ' . strlen($download_file));
 print $download_file;
-
-?>

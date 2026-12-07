@@ -118,5 +118,3 @@ $template->assign_vars(array(
 
 $gen_simple_header = true;
 full_page_generation('smiley_creator.tpl', $lang['Smiley_creator'], '', '');
-
-?>

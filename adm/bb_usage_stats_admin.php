@@ -246,5 +246,3 @@ $template->assign_vars(array(
 
 /* Process template for inclusion in board_config_body.tpl */
 $template->assign_var_from_handle('BB_USAGE_STATS_ADMIN_TEMPLATE','bb_usage_stats_admin_template');
-
-?>

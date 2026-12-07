@@ -114,5 +114,3 @@ else
 	echo('2|' . $filename . '.' . $extension . '|0|0|0');
 	exit;
 }
-
-?>

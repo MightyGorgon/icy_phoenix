@@ -450,5 +450,3 @@ if (!empty($light_view))
 $template_to_parse = (!empty($light_view) ? 'post_review_light.tpl' : 'post_review.tpl');
 $gen_simple_header = true;
 full_page_generation($template_to_parse, $meta_content['page_title'], '', '');
-
-?>

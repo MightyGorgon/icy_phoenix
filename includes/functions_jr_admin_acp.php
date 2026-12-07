@@ -153,5 +153,3 @@ function jr_admin_make_bookmark_heading($letters_list, $start)
 
 	return ($startb . $list);
 }
-
-?>

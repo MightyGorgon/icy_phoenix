@@ -248,5 +248,3 @@ $lang = array_merge($lang, array(
 	'Rank_special' => 'Special rank',
 	)
 );
-
-?>

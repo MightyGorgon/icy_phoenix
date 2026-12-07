@@ -128,5 +128,3 @@ for($i = 0; $i < sizeof($faq_block); $i++)
 make_jumpbox(CMS_PAGE_VIEWFORUM);
 
 full_page_generation('faq_body.tpl', $l_title, '', '');
-
-?>

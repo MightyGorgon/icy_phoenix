@@ -295,5 +295,3 @@ $template->assign_vars(array(
 $template->pparse('pollbody');
 
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

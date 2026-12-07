@@ -517,5 +517,3 @@ class class_settings
 	}
 
 }
-
-?>

@@ -29,5 +29,3 @@ $blacklist = array(
 	'email' => array(
 	),
 );
-
-?>

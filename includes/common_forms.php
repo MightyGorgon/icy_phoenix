@@ -125,5 +125,3 @@ for ($i; $i < sizeof($hidden_array); $i++)
 	}
 }
 // URL APPEND AND HIDDEN FIELDS - END
-
-?>

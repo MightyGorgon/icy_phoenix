@@ -97,5 +97,3 @@ $lang = array_merge($lang, array(
 	'upi2db_perm_read' => 'Permanent Read',
 	)
 );
-
-?>

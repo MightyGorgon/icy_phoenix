@@ -284,5 +284,3 @@ function tidy_sessions()
 		set_config('cron_sessions_last_run', $current_time);
 	}
 }
-
-?>

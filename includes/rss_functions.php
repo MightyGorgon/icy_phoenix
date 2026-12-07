@@ -316,5 +316,3 @@ function rss_get_user()
 	}
 	return ANONYMOUS;
 }
-
-?>

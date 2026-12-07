@@ -102,5 +102,3 @@ for($i = 0; $i < sizeof($rules_block); $i++)
 }
 
 full_page_generation('rules_body.tpl', $lang['BoardRules'], '', '');
-
-?>

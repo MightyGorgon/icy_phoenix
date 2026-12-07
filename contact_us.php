@@ -348,5 +348,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('contact_us_body.tpl', $lang['Contact_us'], '', '');
-
-?>

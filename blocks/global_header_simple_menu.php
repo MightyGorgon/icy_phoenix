@@ -146,5 +146,3 @@ if(!function_exists('cms_block_global_header_simple_menu'))
 }
 
 cms_block_global_header_simple_menu();
-
-?>

@@ -124,5 +124,3 @@ function decode_ban_ip($int_ip)
 {
 	return str_replace('255', '*', $int_ip);
 }
-
-?>

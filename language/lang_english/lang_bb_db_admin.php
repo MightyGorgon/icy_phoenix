@@ -75,5 +75,3 @@ $lang = array_merge($lang, array(
 	'DB_Admin' => 'IP MyAdmin',
 	)
 );
-
-?>

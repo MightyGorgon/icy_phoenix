@@ -133,5 +133,3 @@ echo("</html>\n");
 
 flush();
 exit;
-
-?>

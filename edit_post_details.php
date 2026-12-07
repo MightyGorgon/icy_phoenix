@@ -285,5 +285,3 @@ else
 
 $gen_simple_header = true;
 full_page_generation('edit_post_details_body.tpl', $lang['EDIT_POST_DETAILS'], '', '');
-
-?>

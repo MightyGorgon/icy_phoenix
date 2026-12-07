@@ -107,5 +107,3 @@ $lang = array_merge($lang, array(
 	'BBUS_Setting_SpecialGrp_Explain' => 'Designates the special group that will be allowed to view board usage statistics. <i>Note</i>: This setting will only have an effect if the \'Special Group\' flag is enabled in the View Level above.',
 	)
 );
-
-?>

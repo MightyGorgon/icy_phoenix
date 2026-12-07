@@ -2351,5 +2351,3 @@ $lang['110_Cash_Admin'] = 'Cash Management'; // admin_cash.php
 $lang['120_Cash_Help'] = 'Help'; // admin_cash.php
 
 // ####################### [ ACP Navigation END ] #######################
-
-?>

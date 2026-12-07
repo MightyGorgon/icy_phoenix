@@ -409,5 +409,3 @@ if ($config['online_last_msgs'] == 1)
 // Recent Topics - END
 
 full_page_generation('viewonline_body.tpl', $lang['Who_is_Online'], '', '');
-
-?>

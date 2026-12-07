@@ -56,5 +56,3 @@ if(!function_exists('cms_block_new_downloads'))
 }
 
 cms_block_new_downloads();
-
-?>

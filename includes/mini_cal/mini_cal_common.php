@@ -140,5 +140,3 @@ function getPostForumsList($mini_cal_post_auth, $and_post_auth_sql = '')
 		}
 	}
 }
-
-?>

@@ -108,5 +108,3 @@ if(!function_exists('cms_block_ads'))
 }
 
 cms_block_ads();
-
-?>

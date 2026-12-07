@@ -1210,10 +1210,14 @@ if (($mode == 'edit') || (($mode == 'save') && (isset($_POST['acp_username']) ||
 			$user_default_group_select = '<select name="group_id">';
 			$group_selected = ($this_userdata['group_id'] == 0) ? ' selected="selected"' : '';
 			$user_default_group_select .= '<option value="0"' . $group_selected . '>' . $lang['No_Default_Group'] . '</option>';
-			for ($i = 1; $i <= sizeof($groups_list); $i++)
+			foreach ($groups_list as $group_row)
 			{
-				$group_selected = ($this_userdata['group_id'] == $groups_list[$i]['group_id']) ? ' selected="selected"' : '';
-				$user_default_group_select .= '<option value="' . $groups_list[$i]['group_id'] . '"' . $group_selected . '>' . $groups_list[$i]['group_name'] . '</option>';
+				if (!isset($group_row['group_id']) || !isset($group_row['group_name']))
+				{
+					continue;
+				}
+				$group_selected = ($this_userdata['group_id'] == $group_row['group_id']) ? ' selected="selected"' : '';
+				$user_default_group_select .= '<option value="' . $group_row['group_id'] . '"' . $group_selected . '>' . $group_row['group_name'] . '</option>';
 			}
 			$user_default_group_select .= '</select>';
 		}
@@ -1433,17 +1437,17 @@ if (($mode == 'edit') || (($mode == 'save') && (isset($_POST['acp_username']) ||
 			$s_b_year = '<span class="genmed">' . $lang['Year'] . '&nbsp;</span>' . $s_birthday_year . '&nbsp;&nbsp;';
 			$i = 0;
 			$s_birthday = '';
-			for ($i = 0; $i <= strlen($lang['Submit_date_format']); $i++)
+			for ($i = 0; $i < strlen($lang['Submit_date_format']); $i++)
 			{
 				switch ($lang['Submit_date_format'][$i])
 				{
-					case d:
+					case 'd':
 						$s_birthday .= $s_b_day;
 						break;
-					case m:
+					case 'm':
 						$s_birthday .= $s_b_md;
 						break;
-					case Y:
+					case 'Y':
 						$s_birthday .= $s_b_year;
 						break;
 				}
@@ -1829,5 +1833,3 @@ else
 }
 
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

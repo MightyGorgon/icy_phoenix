@@ -62,5 +62,3 @@ $pafiledb_config = $pafiledb_functions->obtain_pafiledb_config();
 $pafiledb_user = new user_info();
 
 $pafiledb = new pafiledb_public();
-
-?>

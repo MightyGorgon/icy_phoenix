@@ -11,5 +11,3 @@ readfile($img);
 
 // Alternatively you may want to use this
 //header('Location: http://www.example.com/' . $img_array[$img_rnd]);
-
-?>

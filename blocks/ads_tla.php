@@ -180,5 +180,3 @@ if(!function_exists('cms_block_ads_tla'))
 }
 
 cms_block_ads_tla();
-
-?>

@@ -11,7 +11,7 @@
 
 class pafiledb_viewall extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $db, $config, $template, $lang, $user;
 		global $pafiledb_config, $pafiledb_functions;
@@ -59,5 +59,3 @@ class pafiledb_viewall extends pafiledb_public
 		$this->display($lang['Download'], 'pa_viewall_body.tpl');
 	}
 }
-
-?>

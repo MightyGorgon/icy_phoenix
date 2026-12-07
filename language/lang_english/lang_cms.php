@@ -788,5 +788,3 @@ $lang = array_merge($lang, array(
 	'170_CMS_ADS' => $lang['CMS_ADS'],
 	)
 );
-
-?>

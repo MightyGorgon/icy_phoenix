@@ -1823,6 +1823,36 @@ class user extends session
 		}
 		// MOBILE STYLE DISABLING - END
 
+		// RESPONSIVE TEMPLATES - BEGIN
+		// If the style which would be used is based on a responsive template, keep it instead of the mobile one.
+		// The candidate style is resolved with the same precedence used below, without side effects.
+		if (empty($disable_mobile_style) && !empty($this->data['is_mobile']))
+		{
+			$candidate_style = $config['default_style'];
+			if (empty($config['override_user_style']))
+			{
+				$test_style = request_var(STYLE_URL, 0);
+				if (($test_style > 0) && (check_style_exists($test_style) != false))
+				{
+					$candidate_style = $test_style;
+				}
+				elseif (isset($_COOKIE[$config['cookie_name'] . '_style']) && (intval($_COOKIE[$config['cookie_name'] . '_style']) > 0) && (check_style_exists(intval($_COOKIE[$config['cookie_name'] . '_style'])) != false))
+				{
+					$candidate_style = intval($_COOKIE[$config['cookie_name'] . '_style']);
+				}
+				elseif (($this->data['user_id'] != ANONYMOUS) && ($this->data['user_style'] > 0))
+				{
+					$candidate_style = $this->data['user_style'];
+				}
+			}
+
+			if (template_is_responsive($candidate_style))
+			{
+				$disable_mobile_style = true;
+			}
+		}
+		// RESPONSIVE TEMPLATES - END
+
 		if (empty($disable_mobile_style) && !empty($this->data['is_mobile']) && !defined('IN_CMS') && !defined('IN_ADMIN'))
 		{
 			$this->data['mobile_style'] = true;
@@ -2211,5 +2241,3 @@ class user extends session
 		}
 	}
 }
-
-?>

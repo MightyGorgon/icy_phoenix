@@ -247,5 +247,3 @@ $lang['Stats_text'] .= "The least popular file based on ratings is <a href={u_lp
 $lang['Stats_text'] .= "The average amount of downloads each file has is {avg_dls}<br />";
 $lang['Stats_text'] .= "The most popular file based on downloads is <a href={u_most_dl}>{most_dl}</a> with {most_no} downloads<br />";
 $lang['Stats_text'] .= "The least popular file based on downloads is <a href={u_least_dl}>{least_dl}</a> with {least_no} downloads<br />";
-
-?>

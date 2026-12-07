@@ -184,5 +184,3 @@ class class_files_upload extends class_files
 	}
 
 }
-
-?>

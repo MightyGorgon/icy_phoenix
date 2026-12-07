@@ -240,5 +240,3 @@ for ($i = 0; $i < sizeof($statistic_array); $i += 2)
 		)
 	);
 }
-
-?>

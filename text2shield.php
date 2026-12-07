@@ -119,7 +119,7 @@ if($width < 60)
 	$width = 60;
 }
 
-mt_srand((double) microtime() * 3216549);
+mt_srand((float) microtime() * 3216549);
 if($smilie == 'random')
 {
 	$smilie = mt_rand(1, $anz_smilie);
@@ -200,5 +200,3 @@ Imagepng($img);   // 100 = komprimierung
 ImageDestroy($img);
 ImageDestroy($schild);
 ImageDestroy($smilie);
-
-?>

@@ -72,5 +72,3 @@ if(!function_exists('cms_block_referers'))
 }
 
 cms_block_referers();
-
-?>

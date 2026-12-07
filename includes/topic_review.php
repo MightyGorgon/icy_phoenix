@@ -234,5 +234,3 @@ function topic_review($forum_id, $topic_id, $is_inline_review)
 		page_footer(true, '', true);
 	}
 }
-
-?>

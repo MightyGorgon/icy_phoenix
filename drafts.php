@@ -243,5 +243,3 @@ else
 }
 
 full_page_generation('drafts_body.tpl', $lang['Drafts'], '', '');
-
-?>

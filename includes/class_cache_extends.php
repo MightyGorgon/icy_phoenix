@@ -646,5 +646,3 @@ class ip_cache extends acm
 		return $hook_files;
 	}
 }
-
-?>

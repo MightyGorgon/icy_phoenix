@@ -178,5 +178,3 @@ $randomquote = array(
 	'Doubt is not a pleasant state of mind, but certainty is absurd. (Voltaire (French Writer and Philosopher))',
 	'If we are bound to forgive an enemy, we are not bound to trust him. (Thomas Fuller (British author/clergyman)',
 );
-
-?>

@@ -790,5 +790,3 @@ function group_user_rem($group_id, $user_id, $clear_cache = false)
 
 	return 1;
 }
-
-?>

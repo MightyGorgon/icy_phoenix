@@ -100,5 +100,3 @@ if(!function_exists('cms_block_poll'))
 }
 
 cms_block_poll();
-
-?>

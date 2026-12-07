@@ -71,5 +71,3 @@ if(!function_exists('cms_block_statistics'))
 }
 
 cms_block_statistics();
-
-?>

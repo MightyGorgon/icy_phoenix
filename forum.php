@@ -218,8 +218,7 @@ $site_logo_width = '';
 if ($config['site_history'] && ((time() - (int) $config['cron_site_history_last_run']) > ONLINE_REFRESH))
 {
 	$current_time = time();
-	$minutes = gmdate('is', $current_time);
-	$hour_now = $current_time - (60 * ($minutes[0] . $minutes[1])) - ($minutes[2] . $minutes[3]);
+	$hour_now = $current_time - ($current_time % 3600);
 	// change the number late in the next line, to whatever timezone your forum is located, this need to be hard coded in the release of this mod, the number is 1
 	$dato = create_date('H', $current_time, 1);
 	$timetoday = $hour_now - (3600 * $dato);
@@ -227,6 +226,7 @@ if ($config['site_history'] && ((time() - (int) $config['cron_site_history_last_
 	$sql = "SELECT COUNT(DISTINCT session_ip) as guests_today FROM " . SESSIONS_TABLE . " WHERE session_user_id = '" . ANONYMOUS . "' AND session_time >= " . $timetoday . " AND session_time < " . ($timetoday + 86399);
 	$result = $db->sql_query($sql);
 	$guest_count = $db->sql_fetchrow($result);
+	$db->sql_freeresult($result);
 
 	$sql = "SELECT user_allow_viewonline, COUNT(*) as count FROM " . USERS_TABLE . " WHERE user_id <> '" . ANONYMOUS . "' AND user_session_time >= " . $timetoday . " AND user_session_time < " . ($timetoday + 86399) . " GROUP BY user_allow_viewonline";
 	$result = $db->sql_query($sql);
@@ -453,5 +453,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('index_body.tpl', $lang['Forum'], '', '');
-
-?>

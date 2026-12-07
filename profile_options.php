@@ -320,5 +320,3 @@ else
 
 	full_page_generation('profile_options_body.tpl', $lang['Preferences'], '', '');
 }
-
-?>

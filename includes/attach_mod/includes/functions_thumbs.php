@@ -383,5 +383,3 @@ function check_thumbnail($attachment_data, $upload_dir)
 	}
 	return 0;
 }
-
-?>

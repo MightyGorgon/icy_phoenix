@@ -610,5 +610,3 @@ $lang = array_merge($lang, array(
 	'xs_style_configuration' => 'Template Configuration',
 	)
 );
-
-?>

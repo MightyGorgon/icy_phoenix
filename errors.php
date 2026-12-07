@@ -172,5 +172,3 @@ function errors_notification($action, $result, $sitename, $subject, $errors_log,
 		mail($notification_email, '[ ' . $subject_prefix . $subject[$result] . ' ]', $message, 'From: ' . $email_from_prefix . @$server_name . "\r\n" . 'X-Mailer: PHP/' . phpversion());
 	}
 }
-
-?>

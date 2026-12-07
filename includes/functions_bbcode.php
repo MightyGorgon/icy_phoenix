@@ -238,5 +238,3 @@ function nl2br_mg($text)
 	$text = preg_replace(array("/<br \/>\r\n/", "/<br>\r\n/", "/(\r\n|\n|\r)/"), array("\r\n", "\r\n", "<br />\r\n"), $text);
 	return $text;
 }
-
-?>

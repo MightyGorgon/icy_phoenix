@@ -365,5 +365,3 @@ if (!empty($show_extra_stats) && $view_bb_usage_allowed)
 	/* Process template for inclusion in profile_view_body.tpl */
 	$template->assign_var_from_handle('BB_USAGE_STATS_TEMPLATE','bb_usage_stats_template');
 }
-
-?>

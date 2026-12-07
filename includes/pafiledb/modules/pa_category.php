@@ -17,7 +17,7 @@
 
 class pafiledb_category extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $template, $lang, $pafiledb_config, $user, $config;
 
@@ -120,5 +120,3 @@ class pafiledb_category extends pafiledb_public
 		$this->display($lang['Download'], 'pa_category_body.tpl');
 	}
 }
-
-?>

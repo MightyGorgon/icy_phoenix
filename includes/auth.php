@@ -91,6 +91,9 @@ function auth($type, $forum_id, &$user_data, $f_access = '')
 		}
 	}
 
+	$auth_fields = array();
+	$a_sql = '';
+
 	switch($type)
 	{
 		case AUTH_ALL:
@@ -628,5 +631,3 @@ function build_allowed_forums_list($return_array = false)
 
 	return $allowed_forums;
 }
-
-?>

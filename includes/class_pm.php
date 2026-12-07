@@ -40,6 +40,9 @@ class class_pm
 		$pm_text = addslashes($pm_text);
 		*/
 
+		// Subject column is VARCHAR(255): avoid "Data too long" errors with strict SQL modes
+		$pm_subject = utf8_substr($pm_subject, 0, 255);
+
 		$attach_sig = $attach_sig ? 1 : 0;
 		$html_status = $html_status ? 1 : 0;
 		$bbcode_status = $bbcode_status ? 1 : 0;
@@ -250,5 +253,3 @@ class class_pm
 	}
 
 }
-
-?>

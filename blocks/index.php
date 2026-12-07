@@ -202,5 +202,3 @@ if(!function_exists('cms_block_index'))
 }
 
 cms_block_index();
-
-?>

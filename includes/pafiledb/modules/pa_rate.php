@@ -17,7 +17,7 @@
 
 class pafiledb_rate extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $template, $lang, $config, $pafiledb_config, $db, $user, $pafiledb_functions, $pafiledb_user;
 
@@ -115,5 +115,3 @@ class pafiledb_rate extends pafiledb_public
 		$this->display($lang['Download'], 'pa_rate_body.tpl');
 	}
 }
-
-?>

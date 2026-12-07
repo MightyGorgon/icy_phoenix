@@ -60,5 +60,3 @@ function ftp_file($source_file, $dest_file, $mimetype, $disable_error_mode = fal
 	@ftp_quit($conn_id);
 	return true;
 }
-
-?>

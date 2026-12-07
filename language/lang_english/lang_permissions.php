@@ -172,6 +172,3 @@ $lang = array_merge($lang, array(
 	'acl_u_html' => array('lang' => 'Can insert HTML code in posts', 'cat' => 'post'),
 	)
 );
-
-
-?>

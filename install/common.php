@@ -167,5 +167,3 @@ if (defined('INSTALLING_ICYPHOENIX'))
 		}
 	}
 }
-
-?>

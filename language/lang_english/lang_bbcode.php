@@ -76,5 +76,3 @@ $faq[] = array("--", "Other matters");
 $faq[] = array("Can I add my own tags?", "No, I am afraid not directly in Icy Phoenix. If you are confident with PHP then you may try to edit on your own <b>includes/bbcode.php</b> which is the file responsible for BBCodes.");
 
 // This ends the BBCode guide entries
-
-?>

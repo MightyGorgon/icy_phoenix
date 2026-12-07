@@ -104,5 +104,3 @@ else
 	echo('<input type="submit" value="' . $lang['Save_Settings'] . '">');
 	echo('</form>');
 }
-
-?>

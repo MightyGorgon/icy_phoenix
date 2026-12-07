@@ -2413,6 +2413,7 @@ for($i = 0; $i < $total_posts; $i++)
 		'POSTER_ONLINE_STATUS_CLASS' => $online_status_class,
 		'U_POSTER_ONLINE_STATUS' => $online_status_url,
 		'U_IP' => $ip_url,
+		'L_VIEW_IP' => $lang['View_IP'] . ' (' . htmlspecialchars($postrow[$i]['poster_ip']) . ')',
 		'U_QUOTE' => $quote_url,
 		'U_EDIT' => $edit_url,
 		'U_DELETE' => $delpost_url,
@@ -2751,7 +2752,7 @@ if (($postrow[0]['user_id'] != $user->data['user_id']) && !$user->data['is_bot']
 // UPI2DB - BEGIN
 if($user->data['upi2db_access'])
 {
-	delete_read_posts($read_posts);
+	delete_read_posts($read_posts, $topic_id);
 }
 // UPI2DB - END
 
@@ -2775,5 +2776,3 @@ if($can_reply)
 // Force to false page_nav because viewtopic has its own breadcrumbs...
 $cms_page['page_nav'] = false;
 full_page_generation($template_to_parse, $meta_content['page_title'], $meta_content['description'], $meta_content['keywords']);
-
-?>

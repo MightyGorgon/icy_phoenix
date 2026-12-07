@@ -17,7 +17,7 @@
 
 class pafiledb_search extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $template, $lang, $config, $pafiledb_config, $db, $images, $user;
 
@@ -334,7 +334,7 @@ class pafiledb_search extends pafiledb_public
 				$result_array = serialize($store_search_data);
 				unset($store_search_data);
 
-				mt_srand ((double) microtime() * 1000000);
+				mt_srand ((float) microtime() * 1000000);
 				$search_id = mt_rand();
 
 				$sql = "UPDATE " . SEARCH_TABLE . "
@@ -545,5 +545,3 @@ class pafiledb_search extends pafiledb_public
 		}
 	}
 }
-
-?>

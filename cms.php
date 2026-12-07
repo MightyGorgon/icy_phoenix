@@ -521,5 +521,3 @@ if (empty($cms_admin->mode))
 
 //die('TEST');
 full_page_generation($template_to_parse, $page_title, '', '');
-
-?>

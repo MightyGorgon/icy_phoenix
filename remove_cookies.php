@@ -57,5 +57,3 @@ else
 	);
 	full_page_generation('confirm_body.tpl', $lang['Delete_cookies'], '', '');
 }
-
-?>

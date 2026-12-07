@@ -168,5 +168,3 @@ $template->assign_block_vars('stats_row', array(
 	'POST' => ($post_sum > 0) ? round($post_sum / $post_con, 2) : 0,
 	)
 );
-
-?>

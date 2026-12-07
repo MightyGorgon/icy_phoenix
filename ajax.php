@@ -473,5 +473,3 @@ else
 	);
 	AJAX_message_die($result_ar);
 }
-
-?>

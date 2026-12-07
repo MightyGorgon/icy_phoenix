@@ -40,5 +40,3 @@ $template->assign_vars(array(
 
 $gen_simple_header = true;
 full_page_generation('rss_news_help.tpl', $lang['Rss_news_help_title'], '', '');
-
-?>

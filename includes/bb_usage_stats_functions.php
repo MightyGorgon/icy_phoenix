@@ -395,5 +395,3 @@ function &get_forum_topic_starts_rows($user_id)
 	/* Return results */
 	return $rows;
 }
-
-?>

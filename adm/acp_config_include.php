@@ -259,5 +259,3 @@ $template->assign_vars(array(
 	'S_HIDDEN_FIELDS' => $s_hidden_fields,
 	)
 );
-
-?>

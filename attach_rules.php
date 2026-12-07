@@ -122,5 +122,3 @@ if ($nothing)
 }
 
 full_page_generation('posting_attach_rules.tpl', $lang['Attach_rules_title'], '', '');
-
-?>

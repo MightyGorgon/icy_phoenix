@@ -1555,7 +1555,7 @@ class cms_admin
 				foreach($keys as $key => $func)
 				if(isset($_POST[$key]))
 				{
-					$update .= (strlen($update) ? ', ' : '') . $key . '=\'' . $db->sql_escape($func($_POST[$key])) . '\'';
+					$update .= (strlen($update) ? ', ' : '') . '`' . $key . '`=\'' . $db->sql_escape($func($_POST[$key])) . '\'';
 				}
 				if(strlen($update))
 				{
@@ -2979,5 +2979,3 @@ class cms_admin
 	}
 
 }
-
-?>

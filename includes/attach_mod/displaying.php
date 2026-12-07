@@ -1106,5 +1106,3 @@ function display_attachments($post_id, $type = 'postrow')
 		}
 	}
 }
-
-?>

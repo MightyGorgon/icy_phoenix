@@ -878,6 +878,10 @@ class Template {
 			$str = &$this->_tpldata;
 			for($i = 0; $i < $blockcount; $i++)
 			{
+				if (!isset($str[$blocks[$i] . '.']) || !is_array($str[$blocks[$i] . '.']))
+				{
+					$str[$blocks[$i] . '.'] = array(array());
+				}
 				$str = &$str[$blocks[$i] . '.'];
 				$str = &$str[sizeof($str) - 1];
 			}
@@ -2378,5 +2382,3 @@ function xs_switch($tpl, $name)
 {
 	return (isset($tpl->_tpldata[$name.'.']) && sizeof($tpl->_tpldata[$name.'.']) > 0);
 }
-
-?>

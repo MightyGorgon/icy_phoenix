@@ -123,5 +123,3 @@ if(!function_exists('cms_block_online_users_chat'))
 }
 
 cms_block_online_users_chat();
-
-?>

@@ -200,5 +200,3 @@ function output_table_content($content)
 //
 // End Functions
 // -------------
-
-?>

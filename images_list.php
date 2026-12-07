@@ -136,5 +136,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('images_list_body.tpl', $lang['Uploaded_Images_Local'], '', '');
-
-?>

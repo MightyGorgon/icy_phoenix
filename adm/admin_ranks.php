@@ -394,5 +394,3 @@ for($i = 0; $i < $rank_count; $i++)
 $template->pparse('body');
 
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

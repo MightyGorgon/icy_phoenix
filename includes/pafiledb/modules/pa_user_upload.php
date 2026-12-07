@@ -11,7 +11,7 @@
 
 class pafiledb_user_upload extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $pafiledb_config, $pafiledb_functions, $template;
 		global $db, $cache, $config, $lang, $user;
@@ -277,5 +277,3 @@ class pafiledb_user_upload extends pafiledb_public
 		}
 	}
 }
-
-?>

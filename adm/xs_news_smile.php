@@ -38,5 +38,3 @@ if ($mode == 'smilies')
 	generate_smilies('window');
 	exit;
 }
-
-?>

@@ -77,5 +77,3 @@ if(!function_exists('cms_block_recent_articles'))
 
 //call the function to output the block.
 cms_block_recent_articles();
-
-?>

@@ -127,5 +127,3 @@ if ($config['ctracker_ipblock_enabled'])
 // Tell the self test that this file was included correctly
 // Moved to common.php
 //define('protection_unit_three', true);
-
-?>

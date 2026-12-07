@@ -177,5 +177,3 @@ if (!defined('AJAX_HEADERS'))
 }
 
 $template->pparse('header');
-
-?>

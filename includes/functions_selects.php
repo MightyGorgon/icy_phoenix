@@ -445,5 +445,3 @@ function settings_XXX_select($name, $default = '')
 	return $select_box;
 }
 */
-
-?>

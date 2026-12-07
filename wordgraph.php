@@ -79,5 +79,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('wordgraph_body.tpl', $lang['Wordgraph'], '', '');
-
-?>

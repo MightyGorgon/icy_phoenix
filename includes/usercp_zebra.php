@@ -235,5 +235,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('profile_friends_mng_body.tpl', $lang['UCP_ZEBRA_FRIENDS'], '', '');
-
-?>

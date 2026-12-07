@@ -101,6 +101,3 @@ if (!function_exists('copyright_nivisec'))
 		print '<br /><div class="copyright" style="text-align: center;">' . $name . ' ' . MOD_VERSION . ' &copy; ' . $year . ' <a href="http://www.nivisec.com">Nivisec.com</a></div>';
 	}
 }
-
-
-?>

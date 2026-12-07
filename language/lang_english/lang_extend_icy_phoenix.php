@@ -663,5 +663,3 @@ $lang = array_merge($lang, array(
 	'DB_LOG_ALL' => 'Yes with error reports',
 	)
 );
-
-?>

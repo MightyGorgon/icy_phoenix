@@ -346,5 +346,3 @@ $lang['Has_removed'] = '[*]Removed: [b]%s[/b]' . "\n";
 $lang['Has_set'] = '[*]Set to: [b]%s[/b]' . "\n";
 
 // That's all folks!
-
-?>

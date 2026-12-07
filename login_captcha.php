@@ -63,7 +63,7 @@ if ($user->data['session_logged_in'])
 $easter_egg_link  = '';
 $easter_egg_array = array('http://www.abcp.de', 'http://www.cback.de', 'http://www.german-garrison.de', 'http://www.501st.com', 'http://www.cback.net', 'http://www.google.de', 'http://www.oxpus.de');
 
-srand((double)microtime() * 1000000);
+srand((float)microtime() * 1000000);
 $rnd = rand(0, sizeof($easter_egg_array) - 1);
 $easter_egg_link = $easter_egg_array[$rnd];
 */
@@ -89,5 +89,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('login_captcha.tpl', $lang['ctracker_login_title'], '', '');
-
-?>

@@ -37,5 +37,3 @@ if(!function_exists('cms_block_calendar'))
 }
 
 cms_block_calendar();
-
-?>

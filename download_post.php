@@ -81,5 +81,3 @@ header('Content-Disposition: attachment; filename="' . $code_filename . '"');
 header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 header('Pragma: public');
 echo $code_text;
-
-?>

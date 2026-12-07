@@ -282,5 +282,3 @@ class ct_database
 		}
 	}
 }
-
-?>

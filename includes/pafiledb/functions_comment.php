@@ -44,6 +44,7 @@ function display_comments(&$file_data)
 	}
 
 	$ranks_array = $cache->obtain_ranks(false);
+	$category_auth = (isset($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]) && is_array($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']])) ? $pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']] : array();
 
 	while ($comments_row = $db->sql_fetchrow($result))
 	{
@@ -81,12 +82,13 @@ function display_comments(&$file_data)
 
 
 		$comments_text = str_replace("\n", "\n<br />\n", $comments_text);
+		$can_delete_comment = ((!empty($category_auth['auth_delete_comment']) && ($comments_row['poster_id'] == $user->data['user_id'])) || !empty($category_auth['auth_mod']));
 
 		$template->assign_block_vars('text', array(
 			'POSTER' => $poster,
-			'U_COMMENT_DELETE' => (($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_delete_comment'] && ($file_info['user_id'] == $user->data['user_id'])) || $pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_mod']) ? append_sid('dload.' . PHP_EXT . "?action=post_comment&amp;cid={$comments_row['comments_id']}&amp;delete=do&amp;file_id={$file_data['file_id']}") : '',
-			'AUTH_COMMENT_DELETE' => (($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_delete_comment'] && ($file_info['user_id'] == $user->data['user_id'])) || $pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_mod']) ? true : false,
-			'DELETE_IMG' => (($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_delete_comment'] && ($file_info['user_id'] == $user->data['user_id'])) || $pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_mod']) ? $images['icon_delpost'] : '',
+			'U_COMMENT_DELETE' => $can_delete_comment ? append_sid('dload.' . PHP_EXT . "?action=post_comment&amp;cid={$comments_row['comments_id']}&amp;delete=do&amp;file_id={$file_data['file_id']}") : '',
+			'AUTH_COMMENT_DELETE' => $can_delete_comment ? true : false,
+			'DELETE_IMG' => $can_delete_comment ? $images['icon_delpost'] : '',
 			'ICON_MINIPOST_IMG' => IP_ROOT_PATH . $images['icon_minipost'],
 			'ICON_SPACER' => IP_ROOT_PATH . $images['spacer'],
 			'GENDER' => $user_info['gender'],
@@ -114,9 +116,9 @@ function display_comments(&$file_data)
 	$db->sql_freeresult($result);
 
 	$template->assign_vars(array(
-		'REPLY_IMG' => ($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_post_comment']) ? $images['pa_comment_post'] : '',
-		'AUTH_POST' => ($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_post_comment']) ? true : false,
-		'L_COMMENT_DO' => ($pafiledb->modules[$pafiledb->module_name]->auth[$file_data['file_catid']]['auth_post_comment']) ? $lang['Comment_do'] : '',
+		'REPLY_IMG' => !empty($category_auth['auth_post_comment']) ? $images['pa_comment_post'] : '',
+		'AUTH_POST' => !empty($category_auth['auth_post_comment']) ? true : false,
+		'L_COMMENT_DO' => !empty($category_auth['auth_post_comment']) ? $lang['Comment_do'] : '',
 		'L_COMMENTS' => $lang['Comments'],
 		'L_AUTHOR' => $lang['Author'],
 		'L_POSTED' => $lang['Posted'],
@@ -179,5 +181,3 @@ function comment_suite($comments_text)
 	}
 	return $comments_text;
 }
-
-?>

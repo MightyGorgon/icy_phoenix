@@ -367,5 +367,3 @@ function get_udata_txt($profile_data, $add = '')
 }
 
 // PROFILE FIELDS - END
-
-?>

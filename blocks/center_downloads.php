@@ -87,5 +87,3 @@ if(!function_exists('cms_block_center_downloads'))
 }
 
 cms_block_center_downloads();
-
-?>

@@ -205,5 +205,3 @@ function bullet_picker($bullet_dir)
 
 	return array($files, $names);
 }
-
-?>

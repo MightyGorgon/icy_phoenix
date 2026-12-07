@@ -192,5 +192,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('subsc_forums_body.tpl', $lang['UCP_SubscForums'], '', '');
-
-?>

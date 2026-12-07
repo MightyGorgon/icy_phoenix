@@ -595,5 +595,3 @@ class cms_permissions_roles
 		$auth_admin->acl_clear_prefetch();
 	}
 }
-
-?>

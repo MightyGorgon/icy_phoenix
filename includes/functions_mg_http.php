@@ -215,5 +215,3 @@ function get_user_browser_version($http_user_agent_str)
 
 	return $version;
 }
-
-?>

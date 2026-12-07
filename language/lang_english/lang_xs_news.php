@@ -128,5 +128,3 @@ $lang = array_merge($lang, array(
 	'n_xml_title' => 'Ticker Title',
 	)
 );
-
-?>

@@ -187,5 +187,3 @@ function characterData($parser, $data)
 		}
 	}
 }
-
-?>

@@ -374,5 +374,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('calendar_scheduler_body.tpl', $lang['Calendar'], '', '');
-
-?>

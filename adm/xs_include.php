@@ -1222,5 +1222,3 @@ function xs_fix_dir($dir)
 	}
 	return $dir;
 }
-
-?>

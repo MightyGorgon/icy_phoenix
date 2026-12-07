@@ -353,4 +353,3 @@ function url_replace_callback_kb2($matches)
 }
 /*
 */
-?>

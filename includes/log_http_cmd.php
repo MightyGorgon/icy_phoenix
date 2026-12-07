@@ -914,5 +914,3 @@ if ($update_log)
 
 // unset temp-vars
 unset($_mode, $_data, $_post, $_topic, $_forum, $_user, $_confirm, $_content, $_tmp1, $_tmp2, $_varary);
-
-?>

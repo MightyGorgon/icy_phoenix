@@ -408,5 +408,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('recent_body.tpl', $lang['Recent_topics'], '', '');
-
-?>

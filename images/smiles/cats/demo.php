@@ -35,5 +35,3 @@ $smileys_list = array(
 'icon_evil.gif',
 'icon_twisted.gif',
 );
-
-?>

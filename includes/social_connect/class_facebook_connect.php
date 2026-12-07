@@ -171,5 +171,3 @@ class FacebookConnect extends SocialConnect
 		return $user_data;
 	}
 }
-
-?>

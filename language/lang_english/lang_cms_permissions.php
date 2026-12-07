@@ -318,5 +318,3 @@ $lang = array_merge($lang, array(
 	'WRONG_PERMISSION_SETTING_FORMAT' => 'The permission settings are in a wrong format, phpBB is not able to process them correctly.',
 	)
 );
-
-?>

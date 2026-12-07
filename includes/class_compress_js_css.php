@@ -238,5 +238,3 @@ class class_compress_js_css
 	}
 
 }
-
-?>

@@ -256,5 +256,3 @@ if (!empty($forum_topic_data['topic_reg']) && (check_reg_active($topic_id) === t
 
 	$template->assign_var_from_handle('REG_DISPLAY', 'regbox');
 }
-
-?>

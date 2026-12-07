@@ -102,5 +102,3 @@ function create_footer_layout($ct_gfn)
 
 	return $ctracker_footer_template;
 }
-
-?>

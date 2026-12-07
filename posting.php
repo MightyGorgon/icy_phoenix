@@ -1834,7 +1834,7 @@ else
 				$message = preg_replace($search, $replace, $message);
 			}
 
-			$msg_date = create_date_ip($config['default_dateformat'], $postrow['post_time'], $config['board_timezone']);
+			$msg_date = create_date_ip($config['default_dateformat'], $post_info['post_time'], $config['board_timezone']);
 
 			// Use trim to get rid of spaces placed there by MS-SQL 2000
 			$quote_username = (trim($post_info['post_username']) != '') ? $post_info['post_username'] : $post_info['username'];
@@ -2572,5 +2572,3 @@ $template->assign_var_from_handle('BBCB_SMILEYS_MG', 'bbcb_smileys_mg');
 // BBCBMG SMILEYS - END
 
 page_footer();
-
-?>

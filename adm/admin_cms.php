@@ -23,5 +23,3 @@ if(!empty($setmodules))
 	$module['1150_CMS']['170_CMS_ADS'] = IP_ROOT_PATH . 'cms_ads.' . PHP_EXT;
 
 }
-
-?>

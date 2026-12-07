@@ -162,5 +162,3 @@ if (!function_exists('cms_block_forum_articles'))
 }
 
 cms_block_forum_articles();
-
-?>

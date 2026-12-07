@@ -219,7 +219,7 @@ function cache_tree_output()
 			{
 				for ($j = 0; $j < sizeof((array) $data['username']); $j++)
 				{
-					$s_usernames .= (empty($s_usernames) ? '' : ', ') . sprintf("'%s'", str_replace("'", "\'", $data['username'][$j]));
+					$s_usernames .= (empty($s_usernames) ? '' : ', ') . var_export($data['username'][$j], true);
 				}
 			}
 			$s_user_colors = '';
@@ -227,7 +227,7 @@ function cache_tree_output()
 			{
 				for ($j = 0; $j < sizeof((array) $data['user_color']); $j++)
 				{
-					$s_user_colors .= (empty($s_user_colors) ? '' : ', ') . sprintf("'%s'", str_replace("'", "\'", $data['user_color'][$j]));
+					$s_user_colors .= (empty($s_user_colors) ? '' : ', ') . var_export($data['user_color'][$j], true);
 				}
 			}
 			$s_group_names = '';
@@ -235,7 +235,7 @@ function cache_tree_output()
 			{
 				for ($j = 0; $j < sizeof((array) $data['group_name']); $j++)
 				{
-					$s_group_names .= (empty($s_group_names) ? '' : ', ') . sprintf("'%s'", str_replace("'", "\'", $data['group_name'][$j]));
+					$s_group_names .= (empty($s_group_names) ? '' : ', ') . var_export($data['group_name'][$j], true);
 				}
 			}
 			$s_group_colors = '';
@@ -243,7 +243,7 @@ function cache_tree_output()
 			{
 				for ($j = 0; $j < sizeof((array) $data['group_color']); $j++)
 				{
-					$s_group_colors .= (empty($s_group_colors) ? '' : ', ') . sprintf("'%s'", str_replace("'", "\'", $data['group_color'][$j]));
+					$s_group_colors .= (empty($s_group_colors) ? '' : ', ') . var_export($data['group_color'][$j], true);
 				}
 			}
 			$template->assign_block_vars('mods', array(
@@ -477,7 +477,6 @@ function read_tree($force = false)
 		if (!file_exists($cache_file))
 		{
 			die('Unable to create tree file');
-			message_die('Unable to create tree file');
 		}
 		@include($cache_file);
 		if (!$cache_included || empty($tree) || $force)
@@ -1790,5 +1789,3 @@ function get_forums_ids($forum_types, $from_cache = false, $all_fields = false, 
 
 	return $forums_array;
 }
-
-?>

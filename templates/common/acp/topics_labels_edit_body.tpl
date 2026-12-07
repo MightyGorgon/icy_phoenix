@@ -1,34 +1,6 @@
 <h1>{ADMIN_TITLE}</h1>
 <p>{ADMIN_TITLE_EXPLAIN}</p>
 
-<script type="text/javascript">
-// <![CDATA[
-var form_name_original = form_name;
-var text_name_original = text_name;
-var form_name_thisform = 'topic_label';
-var text_name_thisform_1 = 'label_bg_color';
-var text_name_thisform_2 = 'label_text_color';
-
-function bbcb_vars_reassign_start_1()
-{
-	form_name = form_name_thisform;
-	text_name = text_name_thisform_1;
-}
-
-function bbcb_vars_reassign_start_2()
-{
-	form_name = form_name_thisform;
-	text_name = text_name_thisform_2;
-}
-
-function bbcb_vars_reassign_end()
-{
-	form_name = form_name_original;
-	text_name = text_name_original;
-}
-// ]]>
-</script>
-
 <form name="topic_label" action="{S_TITLE_ACTION}" method="post">
 <table class="forumline">
 <tr><th colspan="2">{L_ADD_NEW_TOPIC_LABEL}</th></tr>
@@ -50,11 +22,11 @@ function bbcb_vars_reassign_end()
 </tr>
 <tr>
 	<td class="row1"><span class="genmed"><strong>{L_LABEL_BG_COLOR}</strong></span><br /><span class="gensmall">{L_LABEL_BG_COLOR_EXPLAIN}</span></td>
-	<td class="row2"><input class="post" type="text" id="label_bg_color" name="label_bg_color" size="15" maxlength="255" value="{LABEL_BG_COLOR}" />&nbsp;<a href="{FULL_SITE_PATH}{U_BBCODE_COLORPICKER_BG}" onclick="bbcb_vars_reassign_start_1();popup('{FULL_SITE_PATH}{U_BBCODE_COLORPICKER_BG}', 640, 480, '_color_picker');bbcb_vars_reassign_end();return false;"><img src="{FULL_SITE_PATH}{BBCB_MG_IMG_PATH}colorpicker{BBCB_MG_IMG_EXT}" title="{L_BBCB_MG_COLOR_PICKER}" style="vertical-align: middle;" class="bbimages" /></a></td>
+	<td class="row2"><input class="post" type="text" id="label_bg_color" name="label_bg_color" size="15" maxlength="255" value="{LABEL_BG_COLOR}" />&nbsp;<input type="color" id="label_bg_color_picker" value="#000000" style="vertical-align: middle; width: 40px; height: 26px; padding: 0;" />&nbsp;<a href="#" id="label_bg_color_clear" class="gensmall">&times;</a></td>
 </tr>
 <tr>
 	<td class="row1"><span class="genmed"><strong>{L_LABEL_TEXT_COLOR}</strong></span><br /><span class="gensmall">{L_LABEL_TEXT_COLOR_EXPLAIN}</span></td>
-	<td class="row2"><input class="post" type="text" id="label_text_color" name="label_text_color" size="15" maxlength="255" value="{LABEL_TEXT_COLOR}" />&nbsp;<a href="{FULL_SITE_PATH}{U_BBCODE_COLORPICKER_TEXT}" onclick="bbcb_vars_reassign_start_2();popup('{FULL_SITE_PATH}{U_BBCODE_COLORPICKER_TXT}', 640, 480, '_color_picker');bbcb_vars_reassign_end();return false;"><img src="{FULL_SITE_PATH}{BBCB_MG_IMG_PATH}colorpicker{BBCB_MG_IMG_EXT}" title="{L_BBCB_MG_COLOR_PICKER}" style="vertical-align: middle;" class="bbimages" /></a></td>
+	<td class="row2"><input class="post" type="text" id="label_text_color" name="label_text_color" size="15" maxlength="255" value="{LABEL_TEXT_COLOR}" />&nbsp;<input type="color" id="label_text_color_picker" value="#000000" style="vertical-align: middle; width: 40px; height: 26px; padding: 0;" />&nbsp;<a href="#" id="label_text_color_clear" class="gensmall">&times;</a></td>
 </tr>
 <tr>
 	<td class="row1"><span class="genmed"><strong>{L_LABEL_ICON}</strong></span><br /><span class="gensmall">{L_LABEL_ICON_EXPLAIN}</span></td>
@@ -73,6 +45,7 @@ function bbcb_vars_reassign_end()
 {S_HIDDEN_FIELDS}
 </form>
 
+<script type="text/javascript" src="{FULL_SITE_PATH}{T_COMMON_TPL_PATH}js/fa_icon_picker.js"></script>
 <script type="text/javascript">
 // <![CDATA[
 
@@ -97,11 +70,23 @@ function label_example_update()
 	label_icon_compiled = '';
 	if (label_icon != '')
 	{
-		label_icon_compiled = '<i class="fa ' + label_icon + '"></i>&nbsp;';
+		label_icon_compiled = '<i class="fa ' + $('<div>').text(label_icon).html() + '"></i>&nbsp;';
 	}
 	$('#label_example').html('<span class="label" style="color: ' + label_text_color + '; background-color: ' + label_bg_color + ';">' + label_icon_compiled + label_code + '</span>');
 }
 
+function color_picker_bind(id)
+{
+	var $t = $('#' + id), $p = $('#' + id + '_picker');
+	if (/^#[0-9a-fA-F]{6}$/.test($t.val())) { $p.val($t.val()); }
+	$p.on('input change', function () { $t.val($p.val()).trigger('change'); });
+	$t.on('input', function () { if (/^#[0-9a-fA-F]{6}$/.test($t.val())) { $p.val($t.val()); } });
+	$('#' + id + '_clear').on('click', function (e) { e.preventDefault(); $t.val('').trigger('change'); });
+}
+
+color_picker_bind('label_bg_color');
+color_picker_bind('label_text_color');
+fa_icon_picker_init('label_icon', label_example_update);
 label_example_update();
 // ]]>
 </script>

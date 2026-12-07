@@ -503,5 +503,3 @@ for($i = 0; $i < sizeof($list_files_editable); $i++)
 $template->set_filenames(array('body' => XS_TPL_PATH . 'edit.tpl'));
 $template->pparse('body');
 xs_exit();
-
-?>

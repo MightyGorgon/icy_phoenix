@@ -145,7 +145,7 @@ function update_session(&$error_msg, $refresh = true)
 		{
 			$current_session_id = get_ajax_chat_max_session_id() + 1;
 			$sql = "INSERT INTO " . AJAX_SHOUTBOX_SESSIONS_TABLE . " (session_id, session_user_id, session_username, session_ip, session_start, session_time)
-				VALUES (" . $current_session_id . ", " . $user->data['user_id'] . ", '" . ($user->data['session_logged_in'] ? $user->data['username'] : '') . "', '" . $db->sql_escape($user->ip) . "', " . time() . ", " . time() . ")";
+				VALUES (" . $current_session_id . ", " . $user->data['user_id'] . ", '" . ($user->data['session_logged_in'] ? $db->sql_escape($user->data['username']) : '') . "', '" . $db->sql_escape($user->ip) . "', " . time() . ", " . time() . ")";
 		}
 		$db->sql_return_on_error(true);
 		$result = $db->sql_query($sql);
@@ -180,7 +180,7 @@ function update_session(&$error_msg, $refresh = true)
 // remove a Shoutbox session
 function remove_session(&$error_msg)
 {
-	global $db, $user, $user_ip;
+	global $db, $config, $user;
 	$guest_sql = '';
 
 	// Guest are reconized by their IP
@@ -337,6 +337,11 @@ function get_chat_room_users($rooms, $chat_room, $chat_link)
 			$room_users = array_unique(array_filter(array_map('intval', explode('|', $room['shout_room']))));
 			foreach ($room_users as $room_user)
 			{
+				if (!isset($room_list_ids[$room_user]))
+				{
+					// User not found (deleted account)
+					continue;
+				}
 				$list .= $comma . $room_list_ids[$room_user];
 				$styled_list .= $comma . '<span ' . $room_styled_list_ids[$room_user] . '>' . $room_list_ids[$room_user] . '</span>';
 				$comma = ', ';
@@ -362,5 +367,3 @@ function get_chat_room_users($rooms, $chat_room, $chat_link)
 	$result['userlist'] = $chatroom_userlist;
 	return $result;
 }
-
-?>

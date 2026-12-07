@@ -862,4 +862,3 @@ class class_feed_posting
 	}
 
 }
-?>

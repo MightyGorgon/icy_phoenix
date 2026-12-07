@@ -229,5 +229,3 @@ foreach($tpl as $tpl => $styles)
 $template->set_filenames(array('body' => XS_TPL_PATH . 'uninstall.tpl'));
 $template->pparse('body');
 xs_exit();
-
-?>

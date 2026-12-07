@@ -194,5 +194,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('referers_body.tpl', $lang['REFERERS'], '', '');
-
-?>

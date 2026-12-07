@@ -110,5 +110,3 @@ $lang = array_merge($lang, array(
 	'No_Topic_ID' => 'No Topic was specified to obtain details for.',
 	)
 );
-
-?>

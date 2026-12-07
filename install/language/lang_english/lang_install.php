@@ -123,6 +123,11 @@ $lang = array_merge($lang, array(
 	'UpdateInProgress' => 'Update in progress',
 	'CleaningInProgress' => 'Files cleaning in progress',
 	'UpdateCompleted' => 'Update completed!',
+	'DBUpdate_SchemaSync' => 'Missing tables, columns and configuration values added (existing data is never modified)',
+	'DBUpdate_UTF8MB4' => 'Database conversion to utf8mb4',
+	'DBUpdate_UTF8MB4_Error' => 'The utf8mb4 conversion was not completed: check the messages below, fix the problems and run the update again (tables already converted are skipped). You can also use the standalone tool convert_utf8mb4.php to see a detailed report.',
+	'Convert_UTF8MB4' => 'Convert database to utf8mb4',
+	'Convert_UTF8MB4_Explain' => 'Convert all the tables to utf8mb4 (4 bytes characters like emoji are supported). Make a full backup first!',
 	'UpdateCompleted_phpBB' => 'phpBB update completed, now you can upgrade to Icy Phoenix!',
 	'UpdateInProgress_Schema' => 'Updating database schema',
 	'UpdateInProgress_Data' => 'Updating data',
@@ -333,5 +338,3 @@ $lang['BBC_IP_CREDITS_STATIC'] = '
 ';
 
 $lang['BBC_IP_CREDITS'] = '<div class="center-block"><marquee behavior="scroll" direction="up" scrolldelay="120">' . $lang['BBC_IP_CREDITS_STATIC'] . '</marquee></div>';
-
-?>

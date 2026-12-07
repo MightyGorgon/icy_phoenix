@@ -1330,5 +1330,3 @@ else
 }
 
 page_footer(true, '', true);
-
-?>

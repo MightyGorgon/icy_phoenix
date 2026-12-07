@@ -155,5 +155,3 @@ if(!function_exists('cms_block_rss'))
 }
 
 cms_block_rss();
-
-?>

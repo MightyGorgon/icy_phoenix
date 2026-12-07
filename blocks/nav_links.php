@@ -37,5 +37,3 @@ if(!function_exists('cms_block_nav_links'))
 }
 
 cms_block_nav_links();
-
-?>

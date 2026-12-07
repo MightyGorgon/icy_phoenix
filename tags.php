@@ -316,5 +316,3 @@ $pagination_append = ($mode == 'list') ? ('&amp;sort_order=' . $sort_order . '&a
 generate_full_pagination(CMS_PAGE_TAGS . '?mode=' . $mode . $pagination_append, $num_items, $per_page, $start);
 
 full_page_generation($template_to_parse, $lang['TOPIC_TAGS'], '', '');
-
-?>

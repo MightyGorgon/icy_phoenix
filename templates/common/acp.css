@@ -87,3 +87,12 @@ a.topic_nor:hover { color: #cc3333; text-decoration: underline; }
 .bbimages:hover { background-color: #ff5500; display: inline; border: 0px; margin: 0px auto; }
 /* BBCODE BUTTONS - END */
 
+
+/* Topic labels */
+span.label {
+	display: inline-block;
+	padding: 0.15em 0.6em;
+	border-radius: 0.4rem;
+	font-size: 0.9em;
+	line-height: 1.4;
+}

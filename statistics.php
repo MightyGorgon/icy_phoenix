@@ -171,5 +171,3 @@ $template->assign_vars(array(
 $template->assign_block_vars('main_bottom',array());
 
 page_footer(true, 'body', true);
-
-?>

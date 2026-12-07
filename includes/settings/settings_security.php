@@ -98,5 +98,3 @@ $settings_data = array(
 );
 
 $this->init_config($settings_details, $settings_data);
-
-?>

@@ -282,5 +282,3 @@ function login_logout_link()
 
 	return $link;
 }
-
-?>

@@ -209,5 +209,3 @@ if(!empty($user_style_id))
 $template->set_filenames(array('body' => XS_TPL_PATH . 'styles.tpl'));
 $template->pparse('body');
 xs_exit();
-
-?>

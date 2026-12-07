@@ -333,5 +333,3 @@ if (!empty($like))
 	$template->assign_var('S_POPUP', true);
 }
 full_page_generation('whoviewed_body.tpl', $page_title, '', '');
-
-?>

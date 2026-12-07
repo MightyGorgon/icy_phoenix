@@ -1396,7 +1396,7 @@ function add_row($idx, $CH_this, $level, $id)
 
 	// Fields for javascript collapsing
 	$s_hidden_fields = '<input type="hidden" id="sub-id-' . $tree['main'][$idx] . '-' . $id . '" value="' . $CH_this . '" />';
-	$s_hidden_fields .= '<input type="hidden" id="nr-sub-' . $CH_this . '" value="' . sizeof($tree['sub'][$CH_this]) . '" />';
+	$s_hidden_fields .= '<input type="hidden" id="nr-sub-' . $CH_this . '" value="' . (isset($tree['sub'][$CH_this]) ? sizeof($tree['sub'][$CH_this]) : 0) . '" />';
 	$s_hidden_fields .= '<input type="hidden" id="collapsed-' . $CH_this . '" value="0" />';
 
 	$template->assign_block_vars('row', array(
@@ -1491,5 +1491,3 @@ function add_row($idx, $CH_this, $level, $id)
 		$template->assign_block_vars('row.has_no_sublevels', array());
 	}
 }
-
-?>

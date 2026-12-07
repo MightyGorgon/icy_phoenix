@@ -442,5 +442,3 @@ class lang_management
 		return $file_content;
 	}
 }
-
-?>

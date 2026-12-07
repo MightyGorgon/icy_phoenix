@@ -55,5 +55,3 @@ for ($i = 0; $i < $topic_count; $i++)
 		)
 	);
 }
-
-?>

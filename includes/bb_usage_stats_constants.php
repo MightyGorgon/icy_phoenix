@@ -54,4 +54,3 @@ define('BBUS_CONFIGPROP_SPECIALGRP_DEFAULT',  -1);  // None selected
 define('BBUS_CONFIGPROP_VIEWOPTIONS_DEFAULT', BBUS_VIEWOPTION_SHOW_ALL_FORUMS);
 define('BBUS_CONFIGPROP_PRSCALE_DEFAULT',     1); // Initial value for post rate scaling
 define('BBUS_CONFIGPROP_TRSCALE_DEFAULT',     1); // Initial value for topic rate scaling
-?>

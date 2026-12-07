@@ -83,5 +83,3 @@ $lang['cat_item']['users_links'] = $lang['USERS_LINKS'];
 $lang['cat_item']['info_links'] = $lang['INFO_LINKS'];
 $lang['cat_item']['sponsors_links'] = $lang['SPONSORS_LINKS'];
 //$lang['cat_item'][''] = '';
-
-?>

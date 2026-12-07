@@ -124,5 +124,3 @@ $template->assign_vars(array(
 
 $gen_simple_header = true;
 full_page_generation('smileys_body.tpl', $lang['SMILEYS'], '', '');
-
-?>

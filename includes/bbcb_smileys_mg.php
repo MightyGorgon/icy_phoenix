@@ -52,5 +52,3 @@ $template->assign_vars(array(
 	'U_UPLOAD_IMAGE' => append_sid('upload_ajax.' . PHP_EXT),
 	)
 );
-
-?>

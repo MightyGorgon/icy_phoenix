@@ -2336,5 +2336,3 @@ else
 }
 
 full_page_generation('privmsgs_body.tpl', $lang['Private_Messaging'], '', '');
-
-?>

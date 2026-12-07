@@ -849,5 +849,3 @@ class captcha
 		);
 	}
 }
-
-?>

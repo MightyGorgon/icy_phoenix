@@ -17,7 +17,7 @@
 
 class pafiledb_email extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $db, $config, $template, $images, $user, $lang;
 		global $pafiledb_config, $debug;
@@ -212,5 +212,3 @@ class pafiledb_email extends pafiledb_public
 		$this->display($lang['Download'], 'pa_email_body.tpl');
 	}
 }
-
-?>

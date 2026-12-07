@@ -103,5 +103,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('ctracker_login_history.tpl', $lang['ctracker_lhistory_nav'], '', '');
-
-?>

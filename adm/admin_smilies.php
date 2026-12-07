@@ -632,5 +632,3 @@ else
 
 // Page Footer
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

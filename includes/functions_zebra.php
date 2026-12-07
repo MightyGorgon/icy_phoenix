@@ -193,5 +193,3 @@ function user_check_pm_in_allowed($target_id)
 	}
 	return false;
 }
-
-?>

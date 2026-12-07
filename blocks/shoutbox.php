@@ -34,5 +34,3 @@ if(!function_exists('cms_block_shoutbox'))
 }
 
 cms_block_shoutbox();
-
-?>

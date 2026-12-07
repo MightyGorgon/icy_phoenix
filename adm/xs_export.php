@@ -309,5 +309,3 @@ if($prev_id > 0)
 
 $template->pparse('body');
 xs_exit();
-
-?>

@@ -21,7 +21,7 @@ if (!defined('IN_ICYPHOENIX'))
 }
 
 // Versioning
-$ip_version = '2.2.9.114';
+$ip_version = '2.2.10.115';
 $phpbb_version = '.0.23';
 $fap_version = '1.5.0';
 
@@ -59,5 +59,3 @@ $chmod_666[] = '../logs/logfile_malformed_logins.txt';
 $chmod_666[] = '../logs/logfile_spammer.txt';
 $chmod_666[] = '../logs/logfile_worms.txt';
 //$chmod_666[] = '../language/lang_english/lang_extend.php';
-
-?>

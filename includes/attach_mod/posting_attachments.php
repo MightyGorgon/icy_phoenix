@@ -1562,5 +1562,3 @@ function execute_posting_attachment_handling()
 	$attachment_mod['posting'] = new attach_posting();
 	$attachment_mod['posting']->posting_attachment_mod();
 }
-
-?>

@@ -118,10 +118,14 @@ switch ($req_version)
 	case '227112': $current_ip_version = '2.2.7.112'; break;
 	case '228113': $current_ip_version = '2.2.8.113'; break;
 	case '229114': $current_ip_version = '2.2.9.114'; break;
+	case '2210115': $current_ip_version = '2.2.10.115'; break;
 }
 
 // We need to force this because in MySQL 5.5.5 the new default DB Engine is InnoDB, not MyISAM any more
 $sql[] = "SET default_storage_engine = MYISAM";
+
+// Legacy tables may have defaults (e.g. zero dates) not allowed by the strict SQL modes of recent MySQL versions: they would make ALTER TABLE fail
+$sql[] = "SET SESSION sql_mode = ''";
 
 // Icy Phoenix Part...
 if (substr($mode, 0, 6) == 'update')
@@ -4735,9 +4739,13 @@ if (substr($mode, 0, 6) == 'update')
 		case '2.2.8.113':
 			$sql[] = "ALTER TABLE `" . $table_prefix . "topic_view` ADD KEY `topic_id` (`topic_id`)";
 			$sql[] = "ALTER TABLE `" . $table_prefix . "topic_view` ADD KEY `user_id` (`user_id`)";
-			
+
 		/* Updating from IP 2.2.9.114 */
 		case '2.2.9.114':
+		// Missing tables, columns and config values are added and the DB is converted to utf8mb4 by ip_tools.php at the end of the update (see ip_sql::sync_db() and ip_sql::convert_utf8() in functions_install.php)
+
+		/* Updating from IP 2.2.10.115 */
+		case '2.2.10.115':
 
 	}
 
@@ -4749,5 +4757,3 @@ if (substr($mode, 0, 6) == 'update')
 	$sql[] = "UPDATE " . $table_prefix . "config SET `config_value` = '2.4.5' WHERE `config_name` = 'attach_version'";
 	$sql[] = "UPDATE " . $table_prefix . "config SET `config_value` = '3.0.7' WHERE `config_name` = 'upi2db_version'";
 }
-
-?>

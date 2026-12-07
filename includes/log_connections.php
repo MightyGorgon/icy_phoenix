@@ -86,5 +86,3 @@ function mgl_write_log($action, $sitename, $subject, $log_file, $notification_em
 		mail($notification_email, $subject, $message, 'From: ' . $server_name . "\r\n" . 'X-Mailer: PHP/' . phpversion());
 	}
 }
-
-?>

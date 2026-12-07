@@ -105,5 +105,3 @@ else
 	if (!defined('STATUS_404')) define('STATUS_404', true);
 	message_die(GENERAL_MESSAGE, 'NO_USER');
 }
-
-?>

@@ -108,5 +108,3 @@ function generate_style_name($str)
 	}
 	return $filename;
 }
-
-?>

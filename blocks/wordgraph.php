@@ -86,5 +86,3 @@ if(!function_exists('cms_block_wordgraph'))
 }
 
 cms_block_wordgraph();
-
-?>

@@ -96,5 +96,3 @@ if(!function_exists('cms_block_top_likes'))
 }
 
 cms_block_top_likes();
-
-?>

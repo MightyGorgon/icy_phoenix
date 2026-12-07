@@ -72,5 +72,3 @@ function create_digest_server_url()
 
 	return $server_url;
 }
-
-?>

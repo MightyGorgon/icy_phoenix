@@ -406,5 +406,3 @@ class class_notifications
 	}
 
 }
-
-?>

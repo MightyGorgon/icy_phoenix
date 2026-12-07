@@ -127,5 +127,3 @@ class cms_auth
 		return $auth_langs;
 	}
 }
-
-?>

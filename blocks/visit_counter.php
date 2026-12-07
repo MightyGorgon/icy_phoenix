@@ -34,5 +34,3 @@ if(!function_exists('cms_block_visit_counter'))
 }
 
 cms_block_visit_counter();
-
-?>

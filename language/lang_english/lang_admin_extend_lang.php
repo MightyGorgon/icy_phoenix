@@ -82,5 +82,3 @@ $lang = array_merge($lang, array(
 	'Lang_extend_added' => 'Added',
 	)
 );
-
-?>

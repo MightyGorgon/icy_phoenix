@@ -69,5 +69,3 @@ $template->assign_vars(array(
 );
 
 $template->pparse('bbus_coldesc_template');
-
-?>

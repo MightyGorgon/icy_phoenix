@@ -485,4 +485,3 @@ function check_topic_exists($topic_id)
 }
 
 include('page_footer_admin.' . PHP_EXT);
-?>

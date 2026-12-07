@@ -214,5 +214,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('staff_body.tpl', $lang['Staff'], '', '');
-
-?>

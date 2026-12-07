@@ -33,3 +33,10 @@ Coding conventions (high level)
 Reference
 - Additional historical docs: readme.txt
 - Official legacy documentation: http://www.icyphoenix.com/docs/readme_english.html
+
+Versioning
+- Versions have four numbers: MAJOR.MINOR.REVISION.BUILD (e.g. 2.2.10.115).
+- MAJOR: incremented only on a major rewrite. MINOR: incremented on every official release.
+- REVISION: revision number since the last change of MAJOR and/or MINOR (restarts from 0 when they change).
+- BUILD: progressive number since the first release, incremented at least every time the database changes.
+- Details and the list of files to update on a release: docs/ip_coding_standards.html (Versioning). History: CHANGELOG.md.

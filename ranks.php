@@ -118,5 +118,3 @@ if ($k == 0)
 }
 
 full_page_generation('ranks_body.tpl', $lang['Rank_Header'], '', '');
-
-?>

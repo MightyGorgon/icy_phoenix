@@ -44,7 +44,7 @@ class phpbb_captcha_nogd extends phpbb_default_captcha
 
 	function &get_instance()
 	{
-		$instance =& new phpbb_captcha_nogd();
+		$instance = new phpbb_captcha_nogd();
 		return $instance;
 	}
 
@@ -70,5 +70,3 @@ class phpbb_captcha_nogd extends phpbb_default_captcha
 		trigger_error($lang['CAPTCHA_NO_OPTIONS'] . page_back_link($module->u_action));
 	}
 }
-
-?>

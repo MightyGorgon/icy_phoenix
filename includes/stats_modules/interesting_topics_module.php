@@ -30,7 +30,7 @@ $result = $stat_db->sql_query($sql);
 
 while ($row = $stat_db->sql_fetchrow($result))
 {
-	$is_auth = auth('auth_view', $row['forum_id'], $user->data);
+	$is_auth = auth(AUTH_VIEW, $row['forum_id'], $user->data);
 	if ($is_auth['auth_view'])
 	{
 		$auth_data_sql .= ($auth_data_sql != '') ? ', ' . $row['forum_id'] : $row['forum_id'];
@@ -99,5 +99,3 @@ for ($i = 0; $i < sizeof($topic_data); $i++)
 	);
 }
 */
-
-?>

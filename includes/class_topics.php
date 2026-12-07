@@ -1065,5 +1065,3 @@ class class_topics
 	}
 
 }
-
-?>

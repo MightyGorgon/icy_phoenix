@@ -186,5 +186,3 @@ $template->assign_vars(array(
 $ip_cms->cms_parse_blocks($layout, false, false, '');
 
 full_page_generation('layout/' . $layout_template, $meta_content['page_title'], $meta_content['description'], $meta_content['keywords']);
-
-?>

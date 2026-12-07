@@ -171,5 +171,3 @@ if(!function_exists('cms_block_global_header'))
 }
 
 cms_block_global_header();
-
-?>

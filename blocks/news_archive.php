@@ -129,5 +129,3 @@ if(!function_exists('cms_block_news_archive'))
 }
 
 cms_block_news_archive();
-
-?>

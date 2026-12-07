@@ -501,5 +501,3 @@ $template->pparse('body');
 
 $db->clear_cache('profile_fields_');
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

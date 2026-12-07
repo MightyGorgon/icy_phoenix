@@ -83,5 +83,3 @@ echo $lang['Php_Info_Explain'] . '<br /><br />';
 echo $output;
 
 include(IP_ROOT_PATH . ADM . '/page_footer_admin.' . PHP_EXT);
-
-?>

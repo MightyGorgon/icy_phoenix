@@ -42,7 +42,8 @@ class pafiledb_public extends pafiledb
 			}
 
 			require_once(IP_ROOT_PATH . PA_FILE_DB_PATH . 'modules/pa_' . $module_name . '.' . PHP_EXT);
-			eval('$this->modules[' . $module_name . '] = new pafiledb_' . $module_name . '();');
+			$pafiledb_module_class = 'pafiledb_' . $module_name;
+			$this->modules[$module_name] = new $pafiledb_module_class();
 
 			if (method_exists($this->modules[$module_name], 'init'))
 			{
@@ -261,15 +262,18 @@ class pafiledb
 				AND file_catid IN (" . $this->gen_cat_ids($cat_id) . ")
 				ORDER BY file_time DESC";
 			$result = $db->sql_query($sql);
+			$temp_cat = array();
 
 			while($row = $db->sql_fetchrow($result))
 			{
 				$temp_cat[] = $row;
 			}
+			$db->sql_freeresult($result);
 
-			$file_info = $temp_cat[0];
-			if(!empty($file_info))
+			$file_info = array();
+			if(!empty($temp_cat))
 			{
+				$file_info = $temp_cat[0];
 				$sql = 'UPDATE ' . PA_CATEGORY_TABLE . "
 					SET cat_last_file_id = " . intval($file_info['file_id']) . ",
 					cat_last_file_name = '" . $db->sql_escape($file_info['file_name']) . "',
@@ -653,7 +657,7 @@ class pafiledb
 	{
 		$auth_user = 0;
 
-		if (sizeof($u_access))
+		if (!empty($u_access) && is_array($u_access))
 		{
 			for($j = 0; $j < sizeof($u_access); $j++)
 			{
@@ -1904,5 +1908,3 @@ class pafiledb
 	}
 
 }
-
-?>

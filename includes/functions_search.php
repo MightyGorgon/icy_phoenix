@@ -414,5 +414,3 @@ function username_search($search_match, $ajax_search = false)
 
 	return;
 }
-
-?>

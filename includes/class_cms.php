@@ -482,5 +482,3 @@ class ip_cms
 		return true;
 	}
 }
-
-?>

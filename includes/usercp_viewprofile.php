@@ -1121,5 +1121,3 @@ if (!empty($config['plugins']['cash']['enabled']))
 // MG Cash MOD For IP - END
 
 full_page_generation('profile_view_body.tpl', htmlspecialchars($profiledata['username']), '', '');
-
-?>

@@ -47,5 +47,3 @@ for ($i = 0; $i < $themes_count; $i++)
 		)
 	);
 }
-
-?>

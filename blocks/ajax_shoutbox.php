@@ -40,5 +40,3 @@ if(!function_exists('cms_block_ajax_shoutbox'))
 }
 
 cms_block_ajax_shoutbox();
-
-?>

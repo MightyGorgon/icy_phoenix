@@ -885,5 +885,3 @@ class p_master
 		}
 	}
 }
-
-?>

@@ -119,5 +119,3 @@ if(!function_exists('cms_block_forum_list'))
 }
 
 cms_block_forum_list();
-
-?>

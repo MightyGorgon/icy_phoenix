@@ -102,5 +102,3 @@ function binary_int_to_array($data_integer)
 	$bitarray = explode(":", chunk_split($binstring, 1, ":"));
 	return $bitarray;
 }
-
-?>

@@ -85,5 +85,3 @@ if(!function_exists('cms_block_recent_topics'))
 }
 
 cms_block_recent_topics();
-
-?>

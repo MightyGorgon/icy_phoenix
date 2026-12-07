@@ -34,5 +34,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('greeting_popup.tpl', $lang['Greeting_Messaging'], '', '');
-
-?>

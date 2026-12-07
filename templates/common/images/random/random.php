@@ -62,4 +62,3 @@ else
 		imagedestroy($im);
 	}
 }
-?>

@@ -77,5 +77,3 @@ $template->assign_vars(array(
 );
 
 full_page_generation('profile_view_user_body.tpl', $lang['Profile'] . ' - ' . $lang['Views'], '', '');
-
-?>

@@ -17,7 +17,7 @@
 
 class pafiledb_post_comment extends pafiledb_public
 {
-	function main($action)
+	function main($action = false)
 	{
 		global $db, $cache, $config, $template, $images, $theme, $user, $lang, $bbcode, $bbcode_tpl;
 		global $html_entities_match, $html_entities_replace, $unhtml_specialchars_match, $unhtml_specialchars_replace;
@@ -33,7 +33,10 @@ class pafiledb_post_comment extends pafiledb_public
 		}
 
 		define('IN_PA_POSTING', true);
-		define('IN_ICYPHOENIX', true);
+		if (!defined('IN_ICYPHOENIX'))
+		{
+			define('IN_ICYPHOENIX', true);
+		}
 		// BBCBMG - BEGIN
 		include(IP_ROOT_PATH . 'includes/bbcb_mg.' . PHP_EXT);
 		// BBCBMG - END
@@ -83,14 +86,15 @@ class pafiledb_post_comment extends pafiledb_public
 		// =======================================================
 		if($delete == 'do')
 		{
-			$sql = 'SELECT *
-				FROM ' . PA_FILES_TABLE . "
-				WHERE file_id = $file_id";
+			$sql = 'SELECT poster_id
+				FROM ' . PA_COMMENTS_TABLE . "
+				WHERE comments_id = $cid
+					AND file_id = $file_id";
 			$result = $db->sql_query($sql);
+			$comment_info = $db->sql_fetchrow($result);
+			$db->sql_freeresult($result);
 
-			$file_info = $db->sql_fetchrow($result);
-
-			if (($this->auth[$file_info['file_catid']]['auth_delete_comment'] && $file_info['user_id'] == $user->data['user_id']) || $this->auth[$file_info['file_catid']]['auth_mod'])
+			if ($comment_info && (($this->auth[$file_data['file_catid']]['auth_delete_comment'] && ($comment_info['poster_id'] == $user->data['user_id'])) || $this->auth[$file_data['file_catid']]['auth_mod']))
 			{
 				$sql = 'DELETE FROM ' . PA_COMMENTS_TABLE . "
 					WHERE comments_id = $cid";
@@ -102,7 +106,7 @@ class pafiledb_post_comment extends pafiledb_public
 			}
 			else
 			{
-				$message = sprintf($lang['Sorry_auth_delete'], $this->auth[$cat_id]['auth_upload_type']);
+				$message = sprintf($lang['Sorry_auth_delete'], $this->auth[$file_data['file_catid']]['auth_delete_comment_type']);
 				message_die(GENERAL_MESSAGE, $message);
 			}
 		}
@@ -217,5 +221,3 @@ class pafiledb_post_comment extends pafiledb_public
 		$this->display($lang['Download'], 'pa_comment_posting.tpl');
 	}
 }
-
-?>

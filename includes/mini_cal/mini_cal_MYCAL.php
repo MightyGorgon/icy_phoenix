@@ -250,5 +250,3 @@ $template->assign_vars(array(
 	'U_MINI_CAL_ADD_EVENT' => append_sid(IP_ROOT_PATH . 'posting.' . PHP_EXT . '?mode=newtopic&f=' . MINI_CAL_EVENTS_FORUM)
 	)
 );
-
-?>

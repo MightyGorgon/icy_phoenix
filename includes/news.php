@@ -491,6 +491,8 @@ class NewsModule
 
 	function renderArchives($year = 0, $month = 0, $day = 0, $key = '', $show_attachments = true)
 	{
+		global $lang;
+
 		$this->setBlockVariables('arch', array('TITLE' => $lang['archives']));
 
 		if(($day > 0) && ($month > 0) && ($year > 0))
@@ -833,5 +835,3 @@ class NewsModule
 		return gmdate($format, $timestamp);
 	}
 }
-
-?>

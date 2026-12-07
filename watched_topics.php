@@ -199,5 +199,3 @@ else
 }
 
 full_page_generation('watched_topics_body.tpl', $lang['Watched_Topics'], '', '');
-
-?>

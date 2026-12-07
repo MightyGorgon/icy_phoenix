@@ -74,5 +74,3 @@ else
 {
 	xs_error($lang['xs_chmod_error1']);
 }
-
-?>

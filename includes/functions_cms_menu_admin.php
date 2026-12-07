@@ -216,5 +216,3 @@ function build_icons_list($select_name = 'icon_img_sel', $input_name = 'icon_img
 
 	return $icons_list;
 }
-
-?>

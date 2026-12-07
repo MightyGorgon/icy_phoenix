@@ -40,5 +40,3 @@ if(!function_exists('cms_block_online_users'))
 }
 
 cms_block_online_users();
-
-?>

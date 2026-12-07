@@ -374,10 +374,16 @@ else
 	*/
 	// GZip - END
 
-	@chmod($cache_data_file, 0777);
-	@chmod($sitemap_xml_file, 0777);
-	@unlink($cache_data_file);
-	@unlink($sitemap_xml_file);
+	if (@file_exists($cache_data_file))
+	{
+		@chmod($cache_data_file, 0777);
+		@unlink($cache_data_file);
+	}
+	if (@file_exists($sitemap_xml_file))
+	{
+		@chmod($sitemap_xml_file, 0777);
+		@unlink($sitemap_xml_file);
+	}
 	$fp = fopen($cache_data_file, 'w');
 	@fwrite($fp, $xml_content);
 	@fclose($fp);
@@ -398,7 +404,7 @@ else
 
 	//Compresss the sitemap with gzip
 	//this isn't as pretty as the code in page_header.php, but it's simple & it works :)
-	if(function_exists(ob_gzhandler) && ($config['gzip_compress'] == 1))
+	if(function_exists('ob_gzhandler') && ($config['gzip_compress'] == 1))
 	{
 		//ob_start(ob_gzhandler);
 	}
@@ -442,5 +448,3 @@ if($do_gzip_compress)
 // GZip - END
 
 exit;
-
-?>

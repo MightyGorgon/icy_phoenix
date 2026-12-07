@@ -206,5 +206,3 @@ if (!function_exists('admin_display_cat_auth'))
 		return;
 	}
 }
-
-?>

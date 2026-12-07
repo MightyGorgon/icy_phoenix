@@ -528,11 +528,11 @@ if(!function_exists('index_display_new'))
 	{
 		global $lang, $images, $config, $unread_new_posts, $unread_edit_posts;
 
-		$edit_posts = sizeof($unread['edit_posts']) - $unread_edit_posts;
-		$new_posts = sizeof($unread['new_posts']) - $unread_new_posts;
+		$edit_posts = (isset($unread['edit_posts']) ? sizeof($unread['edit_posts']) : 0) - $unread_edit_posts;
+		$new_posts = (isset($unread['new_posts']) ? sizeof($unread['new_posts']) : 0) - $unread_new_posts;
 		$unread_posts = $new_posts + $edit_posts;
-		$always_read = sizeof($unread['always_read']['topics']);
-		$mark_unread = sizeof($unread['mark_posts']);
+		$always_read = isset($unread['always_read']['topics']) ? sizeof($unread['always_read']['topics']) : 0;
+		$mark_unread = isset($unread['mark_posts']) ? sizeof($unread['mark_posts']) : 0;
 
 		$max_perm_read = $config['upi2db_max_permanent_topics'];
 		$max_mark = $config['upi2db_max_mark_posts'];
@@ -976,9 +976,36 @@ if(!function_exists('select_always_read'))
 
 if(!function_exists('delete_read_posts'))
 {
-	function delete_read_posts($read_posts)
+	function delete_read_posts($read_posts, $topic_id = 0)
 	{
 		global $user, $db;
+
+		// Remove unread entries pointing to posts which no longer exist (they can never be displayed, so they would never be marked as read)
+		$topic_id = (int) $topic_id;
+		if ($topic_id > 0)
+		{
+			$sql = "SELECT u.post_id
+				FROM " . UPI2DB_UNREAD_POSTS_TABLE . " u
+				LEFT JOIN " . POSTS_TABLE . " p ON p.post_id = u.post_id
+				WHERE u.topic_id = " . $topic_id . "
+					AND u.user_id = " . (int) $user->data['user_id'] . "
+					AND p.post_id IS NULL";
+			$result = $db->sql_query($sql);
+			$orphan_posts = array();
+			while ($row = $db->sql_fetchrow($result))
+			{
+				$orphan_posts[] = (int) $row['post_id'];
+			}
+			$db->sql_freeresult($result);
+
+			if (sizeof($orphan_posts))
+			{
+				$sql = "DELETE FROM " . UPI2DB_UNREAD_POSTS_TABLE . "
+					WHERE post_id IN (" . implode(',', $orphan_posts) . ")
+					AND user_id = " . (int) $user->data['user_id'];
+				$db->sql_query($sql);
+			}
+		}
 
 		if (empty($read_posts))
 		{
@@ -1164,11 +1191,11 @@ if(!function_exists('index_display_new'))
 	{
 		global $lang, $images, $config, $unread_new_posts, $unread_edit_posts;
 
-		$edit_posts = sizeof($unread['edit_posts']) - $unread_edit_posts;
-		$new_posts = sizeof($unread['new_posts']) - $unread_new_posts;
+		$edit_posts = (isset($unread['edit_posts']) ? sizeof($unread['edit_posts']) : 0) - $unread_edit_posts;
+		$new_posts = (isset($unread['new_posts']) ? sizeof($unread['new_posts']) : 0) - $unread_new_posts;
 		$unread_posts = $new_posts + $edit_posts;
-		$always_read = sizeof($unread['always_read']['topics']);
-		$mark_unread = sizeof($unread['mark_posts']);
+		$always_read = isset($unread['always_read']['topics']) ? sizeof($unread['always_read']['topics']) : 0;
+		$mark_unread = isset($unread['mark_posts']) ? sizeof($unread['mark_posts']) : 0;
 
 		$max_perm_read = $config['upi2db_max_permanent_topics'];
 		$max_mark = $config['upi2db_max_mark_posts'];
@@ -1206,5 +1233,3 @@ if(!function_exists('index_display_new'))
 	}
 }
 */
-
-?>

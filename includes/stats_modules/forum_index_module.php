@@ -20,5 +20,3 @@ $template->assign_vars(array(
 	'L_INDEX' => sprintf($lang['Forum_Index'], $config['sitename'])
 	)
 );
-
-?>

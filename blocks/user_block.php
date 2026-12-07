@@ -74,5 +74,3 @@ if(!function_exists('cms_block_user_block'))
 }
 
 cms_block_user_block();
-
-?>

@@ -92,14 +92,14 @@ class custom_fields
 					{
 						switch($this->field_rowset[$field_id]['field_type'])
 						{
-							case INPUT:
-							case TEXTAREA:
-							case RADIO:
-							case SELECT:
+							case PA_INPUT:
+							case PA_TEXTAREA:
+							case PA_RADIO:
+							case PA_SELECT:
 								$field_data = $data['data'];
 								break;
-							case SELECT_MULTIPLE:
-							case CHECKBOX:
+							case PA_SELECT_MULTIPLE:
+							case PA_CHECKBOX:
 								$field_data = @implode(', ', unserialize($data['data']));
 								break;
 						}
@@ -145,22 +145,22 @@ class custom_fields
 			{
 				switch($field_data['field_type'])
 				{
-					case INPUT:
+					case PA_INPUT:
 						$this->display_edit_input($file_id, $field_id, $field_data);
 						break;
-					case TEXTAREA:
+					case PA_TEXTAREA:
 						$this->display_edit_textarea($file_id, $field_id, $field_data);
 						break;
-					case RADIO:
+					case PA_RADIO:
 						$this->display_edit_radio($file_id, $field_id, $field_data);
 						break;
-					case SELECT:
+					case PA_SELECT:
 						$this->display_edit_select($file_id, $field_id, $field_data);
 						break;
-					case SELECT_MULTIPLE:
+					case PA_SELECT_MULTIPLE:
 						$this->display_edit_select_multiple($file_id, $field_id, $field_data);
 						break;
-					case CHECKBOX:
+					case PA_CHECKBOX:
 						$this->display_edit_checkbox($file_id, $field_id, $field_data);
 						break;
 				}
@@ -346,7 +346,7 @@ class custom_fields
 			message_die(GENERAL_ERROR, $lang['Missing_field']);
 		}
 
-		if((($field_type != INPUT) && ($field_type != TEXTAREA)) && empty($data))
+		if((($field_type != PA_INPUT) && ($field_type != PA_TEXTAREA)) && empty($data))
 		{
 			message_die(GENERAL_ERROR, $lang['Missing_field']);
 		}
@@ -414,14 +414,14 @@ class custom_fields
 
 				switch($this->field_rowset[$field_id]['field_type'])
 				{
-					case INPUT:
-					case TEXTAREA:
-					case RADIO:
-					case SELECT:
+					case PA_INPUT:
+					case PA_TEXTAREA:
+					case PA_RADIO:
+					case PA_SELECT:
 						$data = $field_data;
 						break;
-					case SELECT_MULTIPLE:
-					case CHECKBOX:
+					case PA_SELECT_MULTIPLE:
+					case PA_CHECKBOX:
 						$data = addslashes(serialize($field_data));
 						break;
 				}
@@ -441,4 +441,3 @@ class custom_fields
 		}
 	}
 }
-?>

@@ -97,5 +97,3 @@ $lang['NUMBER_FORMAT_TIME_SEP'] = ':';
 
 $lang['TRANSLATION_INFO'] = '';
 $lang['TRANSLATION'] = '';
-
-?>

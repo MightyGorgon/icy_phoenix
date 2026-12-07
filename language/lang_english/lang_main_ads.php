@@ -55,5 +55,3 @@ $banner_v_l_guests[] = 'Insert here your banner code... edit <b>$banner_v_l_gues
 $banner_b_s_guests[] = 'Insert here your banner code... edit <b>$banner_b_s_guests</b> in <b>lang_main_ads.php</b>';
 $banner_b_m_guests[] = 'Insert here your banner code... edit <b>$banner_b_m_guests</b> in <b>lang_main_ads.php</b>';
 $banner_b_l_guests[] = 'Insert here your banner code... edit <b>$banner_b_l_guests</b> in <b>lang_main_ads.php</b>';
-
-?>

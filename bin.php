@@ -142,5 +142,3 @@ if ($confirm)
 		message_die(GENERAL_MESSAGE, $message);
 	}
 }
-
-?>

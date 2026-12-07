@@ -88,7 +88,7 @@ class sql_db
 		$this->any_char = chr(0) . '%';
 		$this->one_char = chr(0) . '_';
 
-		$this->persistency = (version_compare(PHP_VERSION, '5.3.0', '>=')) ? $persistency : false;
+		$this->persistency = $persistency;
 		$sqlserver = ($this->persistency) ? 'p:' . (($sqlserver) ? $sqlserver : 'localhost') : $sqlserver;
 		$sqldatabase = $database;
 
@@ -101,6 +101,11 @@ class sql_db
 		$sqlserver_and_port = explode(':', $sqlserver);
 		$sqlserver_name = $sqlserver_and_port[0];
 		$sqlserver_port = isset($sqlserver_and_port[1]) ? intval($sqlserver_and_port[1]) : null;
+
+		// PHP >= 8.1: mysqli throws exceptions on error by default (MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT).
+		// This codebase expects the legacy behaviour (functions returning false on error), so restore it explicitly.
+		mysqli_report(MYSQLI_REPORT_OFF);
+
 		//$this->db_connect_id = @mysqli_connect($sqlserver, $sqluser, $sqlpassword);
 		$this->db_connect_id = @mysqli_connect($sqlserver_name, $sqluser, $sqlpassword, null, $sqlserver_port);
 
@@ -116,20 +121,21 @@ class sql_db
 					$this->db_connect_id = $dbselect;
 				}
 			}
-
-			$result = $this->db_connect_id;
 		}
 		else
 		{
 			//$this->sql_error('');
 			$this->sql_error('__CONNECT__');
-			$result = false;
 		}
 
 		// make db connection UTF-8 aware and set the engine to MYISAM
 		if ($this->db_connect_id)
 		{
-			@mysqli_query($this->db_connect_id, "SET NAMES 'utf8'");
+			// utf8mb4 (MySQL >= 5.5.3) supports 4 bytes chars (emoji, etc...), with a fallback to the old 3 bytes utf8 charset
+			if (!@mysqli_query($this->db_connect_id, "SET NAMES 'utf8mb4'"))
+			{
+				@mysqli_query($this->db_connect_id, "SET NAMES 'utf8'");
+			}
 			@mysqli_query($this->db_connect_id, "SET default_storage_engine = MyISAM");
 			/*
 			// Mighty Gorgon: other useful MyISAM references
@@ -142,8 +148,6 @@ class sql_db
 
 		$this->sql_end_time = $this->sql_get_time();
 		$this->sql_time += $this->sql_end_time - $this->sql_start_time;
-
-		return $result;
 	}
 
 	/**
@@ -158,10 +162,13 @@ class sql_db
 		if (empty($cache) || ($this->sql_server_version = $cache->get('mysqli_version')) === false)
 		{
 			$result = @mysqli_query($this->db_connect_id, 'SELECT VERSION() AS version');
-			$row = @mysqli_fetch_assoc($result);
-			@mysqli_free_result($result);
+			$row = $result ? @mysqli_fetch_assoc($result) : false;
+			if ($result)
+			{
+				@mysqli_free_result($result);
+			}
 
-			$this->sql_server_version = $row['version'];
+			$this->sql_server_version = $row ? $row['version'] : '';
 
 			if (!empty($cache))
 			{
@@ -659,7 +666,7 @@ class sql_db
 		switch ($query)
 		{
 			case 'SELECT':
-			case 'SELECT_DISTINCT';
+			case 'SELECT_DISTINCT':
 
 				// flatten the SELECT clause
 				if (is_array($array['SELECT']))
@@ -953,7 +960,7 @@ class sql_db
 		}
 
 		// Mighty Gorgon: DEBUGGING DB OBJECT STORAGE
-		if(empty($query_id))
+		if (!is_object($query_id))
 		{
 			return false;
 		}
@@ -1659,7 +1666,7 @@ class sql_db
 			$files_counter = 0;
 			while(($file = readdir($res)) !== false)
 			{
-				if(!@is_dir($file) && (substr($file, 0, strlen($cache_prefix)) === $cache_prefix) && (substr($file, -(strlen(PHP_EXT) + 1)) === '.' . PHP_EXT))
+				if(!@is_dir($cache_folder . $file) && (substr($file, 0, strlen($cache_prefix)) === $cache_prefix) && (substr($file, -(strlen(PHP_EXT) + 1)) === '.' . PHP_EXT))
 				{
 					@unlink($cache_folder . $file);
 					$files_counter++;
@@ -1675,5 +1682,3 @@ class sql_db
 	}
 
 }
-
-?>

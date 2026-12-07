@@ -125,5 +125,3 @@ else
 }
 
 full_page_generation($template_to_parse, $lang['Upload_Image_Local'], '', '');
-
-?>

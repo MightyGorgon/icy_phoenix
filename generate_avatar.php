@@ -103,5 +103,3 @@ function write_text($source_pic, $dest_pic, $text_content, $text_font, $text_siz
 
 	return true;
 }
-
-?>

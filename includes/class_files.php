@@ -1108,5 +1108,3 @@ class class_files
 	}
 
 }
-
-?>

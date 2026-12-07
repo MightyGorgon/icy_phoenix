@@ -71,6 +71,7 @@ code {
 	<li><a href="#general">General Guidelines</a></li>
 	<li><a href="#styling">Styling</a></li>
 	<li><a href="#templating">Templating</a></li>
+	<li><a href="#versioning">Versioning</a></li>
 	<li><a href="#changes">Changelog</a></li>
 </ol>
 <br />
@@ -988,12 +989,53 @@ markup
 </table>
 
 <table cellspacing="0" cellpadding="0" width="100%" class="forumline">
-<tr><th><span>10. Changelog</span></th></tr>
+<tr><th><span>10. Versioning</span></th></tr>
 <tr>
 	<td class="row-post" colspan="3">
 
 <div class="post-text">
-<a name="changes"></a><h2>10. Changelog</h2>
+<a name="versioning"></a><h2>10. Versioning</h2>
+<br />
+<b>Version number format</b>
+<p>Icy Phoenix versions are made of four numbers: <code>MAJOR.MINOR.REVISION.BUILD</code>, for example <code>2.2.10.115</code>.</p>
+<ul>
+	<li><p><code>MAJOR</code> (2): incremented only on a major rewrite.</p></li>
+	<li><p><code>MINOR</code> (2): incremented on every official release.</p></li>
+	<li><p><code>REVISION</code> (10): revision number since the last change of MAJOR and/or MINOR (it restarts from 0 every time one of them changes).</p></li>
+	<li><p><code>BUILD</code> (115): progressive number since the first release. It must be incremented at least every time the database changes.</p></li>
+</ul>
+<br />
+<b>Where to update the version</b>
+<p>When a new version is released all these places must be kept aligned:</p>
+<ul>
+	<li><p><code>_install/schemas/versions.php</code> (<code>$ip_version</code>)</p></li>
+	<li><p><code>includes/constants.php</code> (<code>ICYPHOENIX_VERSION</code>)</p></li>
+	<li><p><code>_install/schemas/mysql_basic.sql</code> (<code>ip_version</code> config value, used by new installations)</p></li>
+	<li><p><code>_install/schemas/sql_update_ip.php</code>: a new line in the version map (<code>case '2210115': ...</code>) and a new <code>case '2.2.10.115':</code> at the end of the update chain, where the SQL needed to upgrade <em>from</em> the previous version goes</p></li>
+	<li><p><code>_install/schemas/db_update_*.sql</code>: a new <code>BUILD</code> section with the DB changes, and the final <code>ip_version</code> update</p></li>
+	<li><p><code>CHANGELOG.md</code>: what changed in the new version</p></li>
+</ul>
+<br />
+<p>Example: a fix without database changes increments <code>REVISION</code> and <code>BUILD</code> only if the DB is touched; an official release increments <code>MINOR</code> and restarts <code>REVISION</code> from 0, while <code>BUILD</code> keeps growing (2.2.10.115 &raquo; 2.3.0.116).</p>
+</div>
+
+	</td>
+</tr>
+<tr><td class="cat"><span style="float:right;text-align:right"><a href="#top">Top</a>&nbsp;</span></td></tr>
+</table>
+
+<table cellspacing="0" cellpadding="0" width="100%" class="forumline">
+<tr><th><span>11. Changelog</span></th></tr>
+<tr>
+	<td class="row-post" colspan="3">
+
+<div class="post-text">
+<a name="changes"></a><h2>11. Changelog</h2>
+<br />
+<b>Revision 1.1</b>
+<ul>
+	<li><span class="gensmall">2026/10/12 Added Versioning section</span></li>
+</ul>
 <br />
 <b>Revision 1.0</b>
 <ul>

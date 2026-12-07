@@ -2504,5 +2504,3 @@ function image_output($pic_fullpath, $pic_title_reg, $pic_filetype, $pic_prefix 
 	readfile($pic_fullpath);
 	exit;
 }
-
-?>

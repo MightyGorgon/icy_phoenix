@@ -48,5 +48,3 @@ if(!$db->db_connect_id)
 $sql = "set session sql_mode='';";
 $result = $db->sql_query($sql);
 */
-
-?>

@@ -102,6 +102,11 @@ INSERT INTO `phpbb_config` (`config_name`, `config_value`) VALUES ('auto_refresh
 ALTER TABLE `phpbb_topic_view` ADD KEY `topic_id` (`topic_id`);
 ALTER TABLE `phpbb_topic_view` ADD KEY `user_id` (`user_id`);
 
+########################################
+##              BUILD 115             ##
+########################################
+## Conversion of all the tables to utf8mb4: use _install/convert_utf8mb4.php (it is also executed automatically by database_update.php)
+## Missing tables, columns and config values are added by database_update.php (ip_sql::sync_db() in _install/includes/functions_install.php)
 
 
 
@@ -110,7 +115,7 @@ ALTER TABLE `phpbb_topic_view` ADD KEY `user_id` (`user_id`);
 ##UPDATE phpbb_config SET config_value = '2' WHERE config_name = 'main_admin_id';
 
 #-- DB CHANGES FOR VERSIONING
-UPDATE phpbb_config SET config_value = '2.2.8.113' WHERE config_name = 'ip_version';
+UPDATE phpbb_config SET config_value = '2.2.10.115' WHERE config_name = 'ip_version';
 UPDATE phpbb_config SET config_value = '.0.23' WHERE config_name = 'version';
 UPDATE phpbb_config SET config_value = '2.0.0' WHERE config_name = 'cms_version';
 UPDATE phpbb_album_config SET config_value = '1.5.0' WHERE config_name = 'fap_version';

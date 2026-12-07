@@ -830,5 +830,3 @@ class class_plugins
 	}
 
 }
-
-?>

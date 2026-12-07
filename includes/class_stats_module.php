@@ -279,7 +279,9 @@ class StatisticsDB
 	*/
 	function sql_escape($msg)
 	{
-		return @mysqli_real_escape_string($msg);
+		global $db;
+
+		return $db->sql_escape($msg);
 	}
 
 	function end_cached_query($module_id)
@@ -451,7 +453,9 @@ class Results
 	*/
 	function sql_escape($msg)
 	{
-		return @mysqli_real_escape_string($msg);
+		global $db;
+
+		return $db->sql_escape($msg);
 	}
 
 	function end_cached_query($module_id)
@@ -484,5 +488,3 @@ class Results
 $statistics = new Statistics;
 $stat_db = new StatisticsDB;
 $result_cache = new Results;
-
-?>

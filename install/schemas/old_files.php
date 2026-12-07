@@ -48,6 +48,7 @@ $output_paths_lang = array('lang_catala/', 'lang_dutch/', 'lang_english/', 'lang
 // OLD FILES - BEGIN
 $files_array = array(
 	'extension.inc',
+	'addform.html',
 	'album_pclzip_lib.php',
 	'changelang.php',
 	'changestyle.php',
@@ -221,6 +222,42 @@ $files_array = array(
 	'templates/common/js/mg_scripts.js',
 	'templates/common/js/mg_rating.js',
 	'templates/common/js/toggle_display.js',
+
+	// Old color picker (replaced by the plain JS picker in bbcb_mg_colorpicker.tpl)
+	'images/colorpicker/bar-blue-bl.png',
+	'images/colorpicker/bar-blue-br.png',
+	'images/colorpicker/bar-blue-tl.png',
+	'images/colorpicker/bar-blue-tr.png',
+	'images/colorpicker/bar-brightness.png',
+	'images/colorpicker/bar-green-bl.png',
+	'images/colorpicker/bar-green-br.png',
+	'images/colorpicker/bar-green-tl.png',
+	'images/colorpicker/bar-green-tr.png',
+	'images/colorpicker/bar-hue.png',
+	'images/colorpicker/bar-red-bl.png',
+	'images/colorpicker/bar-red-br.png',
+	'images/colorpicker/bar-red-tl.png',
+	'images/colorpicker/bar-red-tr.png',
+	'images/colorpicker/bar-saturation.png',
+	'images/colorpicker/blank.gif',
+	'images/colorpicker/index.html',
+	'images/colorpicker/map-blue-max.png',
+	'images/colorpicker/map-blue-min.png',
+	'images/colorpicker/map-brightness.png',
+	'images/colorpicker/map-green-max.png',
+	'images/colorpicker/map-green-min.png',
+	'images/colorpicker/map-hue.png',
+	'images/colorpicker/map-red-max.png',
+	'images/colorpicker/map-red-min.png',
+	'images/colorpicker/map-saturation-overlay.png',
+	'images/colorpicker/map-saturation.png',
+	'images/colorpicker/mappoint.gif',
+	'images/colorpicker/rangearrows.gif',
+	'templates/common/colorpicker/colormethods.js',
+	'templates/common/colorpicker/colorpicker.js',
+	'templates/common/colorpicker/colorvaluepicker.js',
+	'templates/common/colorpicker/index.html',
+	'templates/common/colorpicker/slider.js',
 );
 // OLD FILES - END
 
@@ -488,5 +525,3 @@ for ($pac = 0; $pac < sizeof($old_pafile_folders); $pac++)
 }
 */
 // FIX PA_FILE PATHS - END
-
-?>

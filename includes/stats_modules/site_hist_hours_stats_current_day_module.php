@@ -116,5 +116,3 @@ for ($i = 0; $i < $return_limit; $i++)
 	}
 	$hour_now += 3600;
 }
-
-?>
